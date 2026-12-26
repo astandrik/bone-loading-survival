@@ -2,7 +2,7 @@
 
 This map links mathematical claims to specific source ranges, declarations and type checks. The hashes bind this release to the PDF and the Lean files. Matching a type to a manuscript statement requires separate mathematical judgment. The second OpenResearch review covered the manuscripts. Kernel replay concerns only the formal declarations described here.
 
-[Manuscript source](paper.tex) · [Bound source files and hashes](verification/statement_map.json) · [Complete evidence index](EVIDENCE.md)
+[Preprint](https://www.alphaxiv.org/abs/2612.bone-loading-survival) · [Bound source files and hashes](verification/statement_map.json) · [Complete evidence index](EVIDENCE.md)
 
 ## Theorem 9
 

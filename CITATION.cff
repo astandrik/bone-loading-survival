@@ -18,3 +18,13 @@ keywords:
   - sensitivity analysis
   - Lean 4
 doi: "10.5281/zenodo.25651610"
+references:
+  - type: article
+    title: "Can survivor selection explain late-life gains in mice assigned to bone loading?"
+    authors:
+      - family-names: Standrik
+        given-names: Anton
+        orcid: "https://orcid.org/0009-0004-3091-4951"
+    year: 2026
+    doi: "10.83249/rk7c-1566"
+    url: "https://www.alphaxiv.org/abs/2612.bone-loading-survival"

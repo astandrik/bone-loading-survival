@@ -2,7 +2,7 @@
 
 **Analysis software and Lean proofs · v1.0.0 · 26 December 2026**
 
-[Manuscript source](paper.tex) · [Software DOI](https://doi.org/10.5281/zenodo.25651610)
+[Preprint on alphaXiv](https://www.alphaxiv.org/abs/2612.bone-loading-survival) · [Article DOI](https://doi.org/10.83249/rk7c-1566) · [Software DOI](https://doi.org/10.5281/zenodo.25651610)
 
 [Reproduce the analysis](REPRODUCE.md) · [Evidence map](EVIDENCE.md) · [Proof scope](FORMAL-SCOPE.md) · [Data](DATA.md) · [AI use and licenses](NOTICE.md)
 
