@@ -1,0 +1,234 @@
+\page{From an empirical table to a population}\label{sec:sampling}
+There are three sources of uncertainty. First, the pairing is
+unknown even at fixed marginals. Second, the event table and the
+landmark convention may be imperfect. Third, 60 animals per arm are
+a sample. The first two problems were treated above. For the third
+we distinguish tests of marginal survival, evidence about a joint
+contribution, and the power available to detect that contribution.
+
+\topic{Tests of the published event ages}
+Full-curve log-rank tests give $p=5.57\,10^{-6}$ in females,
+$0.00121$ in males and $1.92\,10^{-8}$ pooling the sexes.
+For the common window 730--900, count every choice of 60 control
+labels among the 120 durations in a sex. The proportion with sum at
+most the observed control sum is 0.000112 in females and 0.00719 in
+males. We count indexed subsets using the coefficients of
+$\prod_i (1+z t^{W_i})$ at $z^{60}$.
+
+These calculations address equality of marginal distributions under
+their respective assumptions. The subset calculation is exact under
+unrestricted exchangeability within sex. Age and body-weight strata
+and cage identifiers are unavailable. This is not a reconstruction
+of the original allocation test. Neither comparison tests the
+majority of joint days.
+
+\topic{A related endpoint that admits a count test}
+Let $V=X$ if $X>730$ and $+\infty$ otherwise. Then
+$P(730<X\le t<Y)\ge F_V(t)-F_Y(t)$. At $t=900$ the counts
+entering this difference are 38 and 17 in females, 41 and 29 in
+males. For independent, identically distributed draws within each arm
+and independent arms, a one-sided Fisher test of the two
+probabilities gives 0.000109 and 0.0206. This endpoint argument
+is related to \cite[Theorem 1]{zaidi}.
+
+Under the same assumptions, scanning \emph{end} ages with start fixed yields maximal excess
+counts of 22 at 910 and 13 at 902. Under $F_V\le F_Y$ throughout,
+quantile coupling moves the first sample to the left under equality.
+Random tie ordering can only enlarge the maximum over complete
+ties. For $k>0$, reflecting a balanced label path at its first hit
+of $k$ gives the upper tail bound
+$\binom{120}{60+k}/\binom{120}{60}$, or 0.000278 and 0.0599.
+This addresses a count at some age. It cannot establish a net
+number of days.
+
+\subpage{Resampling the whole calculation}\label{sec:resample}
+We drew 60 ages with replacement in each arm independently and
+recomputed the optimization 100,000 times per sex. The procedure
+treats the two empirical laws as populations. It ignores housing,
+strata and other dependence. It does not resample a favored pairing.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{figures/samples.pdf}
+\caption{\textbf{Repetition under the empirical laws.} Symbols
+are medians and bars show central 95\% of resampled values, in
+days per original slot. The common start is 730, the alternative
+allows 720--744 by pair and the end is 900. Excess means $M-D/2$. Each minimum acts on
+the indicated quantity as a whole.}\label{fig:samples}
+\end{figure}
+
+The fixed-window lower contribution stayed positive in 99.788\%
+of female samples and 76.069\% of male samples. Its central 95\%
+range was 6.92 to 37.43 days in females and $-9.67$ to 21.52 days
+in males. The female margin $M-D/2$ at its minimum ranged from
+$-6.07$ to 14.48 days over the same central percentiles.
+
+Requiring both a positive denominator throughout and a strictly
+positive worst majority margin, female success frequencies were
+80.530\% for the reference window, 64.731\% for all 625 common
+windows together and 57.907\% for pair-specific starts at end 900.
+The male frequencies were 9.448\%, 5.095\% and 4.491\%.
+
+These are stability frequencies. They are neither calibrated
+confidence levels nor the power of a level-controlled test. Ties
+and changes of optimal ranks can create nonsmooth functionals,
+where ordinary bootstrap inference needs justification
+\cite[Theorem 3.1]{fang}. Four male replicates required a general rank scan.
+None were removed. Appendix~\ref{sec:record} gives seeds,
+replication details and a concrete kink at the observed law.
+
+\subpage{A power limit at the observed distributions}\label{sec:power}
+The distinction between detecting a lifespan difference and
+detecting a majority can be quantified without selecting a test.
+Return to the fixed-end models at 900. Use $L_r=\inf(M-rD)$
+over all allowed pairings and dates in the model considered.
+We test positivity for $r=0$ or majority for $r=1/2$, with
+positive denominators throughout the examples.
+
+Fix an illustrative alternative $\mathcal P$ of 60 independent
+draws from each observed arm distribution. Ask for a test $\phi$
+of $L_r\le0$ with size at most 0.05 \emph{at every null law} of
+two independent samples. The observations are the 120 arm-labeled
+event ages alone. Tests may randomize. We include discrete laws
+on the same support. The bound need not be attainable for the
+composite null and does not apply directly to richer observations.
+We exhibit a nearby null $\mathcal Q$.
+
+\begin{npbound}[A simple power certificate]
+Let integer scores $s_X,s_Y$ be assigned to ages in the two arms.
+Multiply their empirical probabilities by $t^{s_X}$ and $t^{s_Y}$
+respectively for $t>1$, normalizing separately within each arm.
+Suppose the resulting product law $\mathcal Q$ admits a coupling
+of its arm marginals with $M-rD\le0$. Let $S$ be the sum of all
+scores and choose $k$ with
+$\mathcal Q(S<k)\le\alpha\le\mathcal Q(S\le k)$ and
+$\mathcal Q(S=k)>0$. Every level-$\alpha$ test satisfies
+\begin{equation}\label{eq:power}
+ \E_{\mathcal P}\phi\le \mathcal P(S<k)+
+ \frac{\alpha-\mathcal Q(S<k)}{\mathcal Q(S=k)}
+            \mathcal P(S=k).
+\end{equation}
+\end{npbound}
+\begin{proof}
+The likelihood ratio of $\mathcal P$ to $\mathcal Q$ is proportional
+to $t^{-S}$. Put $c$ equal to its value at $k$. Since
+$0\le\phi\le1$, its power is bounded by $c\alpha$ plus
+$\sum_\omega(\mathcal P(\omega)-c\mathcal Q(\omega))_+$.
+Only $S<k$ contributes. This gives \eqref{eq:power}, the standard
+Neyman--Pearson argument \cite{np}. It is the point-mass
+version of the composite-null bound in \cite[Lemma 1]{emw}.
+\end{proof}
+
+\topic{An example using one count}
+For females increase just the control probability of $X\le u$,
+holding both conditional laws on either side fixed. For start
+730, change $1/12$ to $4325/35202$. For starts 720--744 by pair,
+change $1/10$ to $702/6515$. The allocation on the next page has
+$2M=D$ in each case. Now $S$ is a binomial count and $k=3$ in
+both comparisons. Power cannot exceed 24.12\% and 7.09\%,
+respectively, under the specified alternatives.
+
+\subpage{Nearby null distributions in both arms}\label{sec:tilt}
+Use $H=900-\ell$, $h=u-\ell$, $x=W_{\ell,900}(X)$ and
+$y=W_{\ell,900}(Y)$. With $P_v,Q_v$ from \eqref{eq:price} set $s_X=\lfloor Q_v(x)/5+1/2\rfloor$ and
+$s_Y=\lfloor(H-P_v(y))/5+1/2\rfloor$, with prices in days before
+division by five. Use the empirical equality price from
+Appendix~\ref{sec:statistics}. These are fixed scores under both laws.
+
+The printed tilt factors are exact rationals with denominator
+100,000 before reduction. Reducing each by $10^{-5}$ makes all six
+population margins positive. For this last assertion, optimality
+follows from Proposition~\ref{prop:cap} after replication to a
+common denominator. All tilted masses are rational. The ages
+are fixed, so splitting their masses does not split an unknown
+observation into inconsistent values.
+
+\topic{Verifying a null without an estimated pairing}
+Let $p$ be the changed control mass at $x\le h$ and $q$ the
+changed DTAL mass at $y=0$. There is at least $p$ DTAL mass at
+$H$. Send the first $p$ of controls there with shift $x$,
+the next $q$ to $y=0$ with shift $h$ and match the rest at zero
+shift. Split atoms as needed. Writing $G$ for the changed control
+quantile function, this plan has
+\[
+ D=\E_{\rm new}(y-x)+hq,\qquad
+ M=D-\int_0^p(H-G(s))\,ds+\int_p^{p+q}(G(s)-h)\,ds.
+\]
+Every example has $D>0$ uniformly by the denominator bound.
+For membership in the null a single feasible plan suffices.
+We do not claim the best possible tilt.
+
+\begin{table}[ht]\tab
+\caption{\textbf{Upper bounds on power, 60 draws per arm.}
+End 900, level 5\%. The column headed $k$ is the rejection
+boundary. The last column rounds upward.}\label{tab:power}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Sex & Start & $r$ & $v$ & $t$ & $k$ & Bound\\
+\midrule
+Female & 730 & $1/2$ & 27 & 1.01186 & 1934 & 18.74\%\\
+ & By pair & $1/2$ & 25 & 1.00215 & 2051 & 6.65\%\\
+ & 730 & 0 & 27 & 1.02767 & 1881 & 86.24\%\\
+ & By pair & 0 & 37 & 1.02280 & 1990 & 73.04\%\\
+Male & 730 & 0 & 72 & 1.00717 & 1888 & 16.19\%\\
+ & By pair & 0 & 46 & 1.00316 & 1982 & 9.59\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+Under $\mathcal P$ score counts are the coefficients of
+$(\sum_i z^{s_{X,i}}\sum_j z^{s_{Y,j}})^{60}$, before normalization.
+Under $\mathcal Q$ multiply coefficient $s$ by $t^s$ and normalize.
+All checks use rational arithmetic. We selected the tilts after
+inspection to give explicit examples. The ceilings are conditional
+on the specified alternative. They do not estimate the true power
+of the animal study.
+
+\subpage{Testing tolerance to timing departures}\label{sec:mixture}
+A stronger question connects the power calculation to
+Figure~\ref{fig:anchors}. Could an event-age test establish that the
+conclusion survives a given fraction of departures from 730 while
+the duration remains 170 days? At tolerance $\beta$, the null allows
+a plan with $P(A\ne730)\le\beta$ and $M-rD\le0$. Keep the sampling
+model of Section~\ref{sec:power}. Use $r=1/2$ for females and
+$r=0$ for males.
+
+Let $\beta_*$ be the empirical critical fraction in
+Proposition~\ref{prop:primary}. Write $P_X,P_Y$ for the empirical arm
+laws and $Q_X,Q_Y$ for their fixed-730 tilted nulls from
+Table~\ref{tab:power}. For $0\le\beta\le\beta_*$ form
+\[
+ R_j=\rho P_j+(1-\rho)Q_j,\qquad
+ \rho=\beta/\beta_*,\qquad j\in\{X,Y\}.
+\]
+Mix the empirical plan with zero margin at $\beta_*$ and the
+tilted null plan at zero departures in those proportions. This
+gives a feasible population plan for the new null. The conservative
+denominator floor of Section~\ref{sec:width} remains positive at both
+endpoints and therefore throughout. The observations are drawn
+independently from the two mixed marginals. We do not mix entire
+experiments.
+
+Under the product null $\mathcal R$, the likelihood ratio of the
+empirical product alternative has second moment
+\[
+ K=\left[\prod_{j=X,Y}\sum_t P_j(t)^2/R_j(t)\right]^{60}.
+\]
+For a test function in $[0,1]$ of size at most $\alpha=0.05$,
+its variance under $\mathcal R$ is at most $\alpha(1-\alpha)$.
+Cauchy--Schwarz applied to its covariance with the likelihood ratio
+bounds power by $\alpha+\sqrt{\alpha(1-\alpha)(K-1)}$.
+
+\begin{center}\tab
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Allowed mass departing & 10\% & 15\% & 20\%\\
+\midrule
+Female majority & 14.10\% & 9.74\% & 5.51\%\\
+Male positive contribution & 14.79\% & 11.98\% & 9.31\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These upper bounds round upward. The female table retains a
+majority at 20\% departures. At that same empirical alternative
+even the best uniformly valid test has little power to certify it.
+For $\beta\ge\beta_*$ the empirical law itself belongs to the null,
+so its rejection probability cannot exceed the level.

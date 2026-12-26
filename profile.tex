@@ -1,0 +1,40 @@
+\subpage{What reduces to trimming}\label{sec:profile}
+For $N=n-d$, set $\tilde x_i=K_r(x_{i+d})+r\min(x_i,h)$
+for $1\le i\le N$. This sequence is nondecreasing. With $q=N-z$,
+equation~\eqref{eq:sort} becomes
+\begin{align*}
+ nL_r={}&-r\left(nD_0+\sum_{i=N+1}^n\min(x_i,h)\right)\\
+ &+\min_{(N-m)_+\le q\le N}
+ \left\{\sum_{i=1}^{q}y_{d+i}
+       -\sum_{i=1}^{q}\tilde x_{N+1-i}\right\}.
+\end{align*}
+At $z=0$ the transformed sum telescopes to the starting value in
+\eqref{eq:sort}. Removing one term from each tail adds $\delta_j$
+at step $j$, since $x_j\le h$. The minimum has the familiar
+trimming form \cite{imai,sem,sirt}. The specialized step is the
+transformation induced by optimizing the date.
+
+\begin{criterion}[Positive margins without a late-count condition]
+Suppose all feasible $D$ are positive. If $m+d\ge n$, $L_r\le0$.
+Otherwise define
+\[
+ S=\sum_{i=d+1}^{n-m} y_i-\sum_{i=m+d+1}^{n}x_i,
+ \qquad T=nD_0+dh .
+\]
+Then $L_r>0$ exactly when $S>rT$. In that case $nL_r=S-rT$.
+\end{criterion}
+\begin{proof}
+If $m+d\ge n$, assign every positive $y$ to an $x\le h$,
+using $s=h$ to prevent joint entry. Otherwise pair the first
+$m$ controls to the largest $m$ DTAL ages at shifts $x_i$ and
+the next $d$ controls to the zero DTAL ages at $h$. Use shift
+zero elsewhere. This gives $nM=S$ and $nD\ge T$. A shift $x_i$
+on the first block cannot reduce the gap of its pair. This proves
+necessity.
+
+Conversely $T>0$, as zero shift is feasible. If $S>rT\ge0$
+then $y_{n-m}>x_{m+d+1}$. For $m>0$ the last increment
+$\delta_m\le x_{m+d}-y_{n-m+1}<0$ and thus $z=m$ is optimal.
+For $m=0$ this holds automatically. Every first-block partner now
+exceeds its control, so $nD=T$. The plan attains $S-rT$.
+\end{proof}

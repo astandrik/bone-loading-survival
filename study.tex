@@ -1,0 +1,138 @@
+\page{The published comparison}\label{sec:data}
+Zhang et al.~\cite{zhang} reported longer survival after a period of
+dynamic tibial axial loading (DTAL) in aged mice. Their Figure 2A
+places exposure at 20--24 months and indicates two sessions
+per week. The corresponding Methods sentence describes both
+twice-weekly and daily application. We cannot infer the schedule.
+Allocation is reported as randomized within age and weight strata.
+The endpoint includes a death found on inspection or euthanasia if
+survival beyond a further 48 hours was deemed unlikely.
+We therefore analyze \emph{event age}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.90\linewidth]{figures/observed.pdf}
+\caption{\textbf{Reconstructed survival in the published groups.}
+Each panel shows 60 mice per arm and the window 730--900 days.
+Steps use the recorded ages as complete events. No sampling bands
+are shown.}\label{fig:observed}
+\end{figure}
+
+\topic{Source audit}
+On the worksheet \textit{Figure 2} in Data S1, rows 83--85 and
+88--92 encode the same 240 events twice. Every recorded event
+indicator is one. Sixteen arm marks differ by column at tied ages,
+but counts by age and arm agree exactly. We use the sex-specific
+rows for Figure~\ref{fig:observed}. Neither block provides individual
+dates for entry, completion of exposure, or the last planned session.
+
+The earliest male control event is at day 561, earlier than 20
+calendar months. Four-week months would give day 560, an
+unverified convention. Exclusion cannot repair unknown enrollment.
+All recorded ages are in Appendix~\ref{sec:inputs}.
+
+\topic{Two summaries of lifespan}
+Ordinary arithmetic means are 864.45 and 954.57 days in females,
+833.95 and 891.75 in males (control first). They yield 10.42\% and
+6.93\%. The article's 11.9\% and 7.7\% agree to rounding with ratios
+of the plotted medians. The female DTAL central ages are 953 and
+957. The plot uses 953. We retain all original ages.
+
+\subpage{The denominator and the landmark}\label{sec:question}
+Let $X$ denote a control age and $Y$ a DTAL age in the same sex.
+The marginals are fixed. Their joint law $\pi$ can be any coupling.
+Each pair is a mathematical allocation of mass. No two actual mice
+were matched by the investigators for this analysis. Let
+\[
+ W_{a,b}(t)=\min\{\pos{t-a},b-a\},\qquad
+ d_{a,b}=W_{a,b}(Y)-W_{a,b}(X),\qquad a<b.
+\]
+For a common window define
+\begin{equation}\label{eq:decomp}
+ D=\E_\pi d_{a,b},\qquad M=\E_\pi[d_{a,b}\ind_{\{X>a,Y>a\}}].
+\end{equation}
+$D$ is determined by the marginals. The remainder $D-M$ credits
+single DTAL entrants and debits single control entrants. Each term
+uses the original denominator. Neither term need be a nonnegative
+fraction of $D$. For $D>0$ we call $2M>D$ a majority. Write
+$\low=\inf M$ over the permitted plans. When a particular plan
+supports an optimum, we denote its two values by $M_*,D_*$.
+
+\topic{Three initial questions}
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item \textbf{Common landmark.} Fix $a,b$, minimize over $\pi$, and
+repeat for each window. A statement for every coupling and every
+common window does not require the optimizers to be identical.
+\item \textbf{Pair-specific landmark.} Let $A\in[\ell,u]$ have any
+dependence on $(X,Y)$. Use the same $A$ for both members of that
+pair in \eqref{eq:decomp}. Both $M$ and $D$ can now vary. We minimize
+$M-rD$ jointly for $0\le r\le1$.
+\item \textbf{One pairing across windows.} Choose one $\pi$ before
+averaging the signed contribution over a given list of windows.
+This corresponds to a random window independent of the pair.
+\end{enumerate}
+
+\noindent We use $730,900$ as a reference calculation and
+$720\le a\le744$, $890\le b\le914$ as a stress region. The source
+does not establish that actual stopping dates lie in this range.
+Question 2 deliberately permits dependence that might be implausible.
+It does not impute a treatment schedule to a control animal.
+Sections~\ref{sec:width}--\ref{sec:budget} add a fourth question,
+moving both ends by the same amount.
+
+\topic{Selection as an explanation}
+A positive lower bound on $M$ rules out explaining the entire
+observed gap by single entrants in this model. It allows a benefit
+acquired long before the window. It does not impose an individual
+no-harm assumption.
+
+\page{Prior results and the question left open}\label{sec:prior}
+\topic{Fixed landmark}
+Window mean survival time and tests using several windows are
+established \cite{wmst,versatile}. Hersche and Moor
+\cite[Section 2.3, equations 11--13]{hm} separate the weighted
+contributions of one-sided and joint participants. The unobserved joint law links this question to
+principal stratification and truncation by death
+\cite{zr,imai,chen}. Here the same event age determines both entry
+and the scored duration. Work on transitions and effects among
+survivors addresses related allocation questions
+\cite{vik,zaidi,barn}. Comment et al.~\cite{comment} index a
+nonterminal contrast by follow-up and survivor times. Here the
+terminal event supplies both scores. We analyze compatibility with
+the empirical distributions.
+
+Write $p=P(X>a)$ and $s=P(Y>a)$. Joint entry has mass
+$q\in[(p+s-1)_+,\min(p,s)]$. At fixed $q$, the minimum of $M$ is
+the integral over the shortest mass $q$ of positive DTAL durations
+less the integral over the longest mass $q$ of positive controls.
+The remaining entrants can all be paired to nonentrants. The allowed
+interval is exactly what makes the construction feasible. Reverse
+both tails for the maximum. For $q>0$ the minimum divided by $q$
+is nondecreasing. Thus if the lower value at the smallest overlap
+is positive it is the global minimum.
+
+This is a trimming argument \cite[Proposition 1]{imai}.
+Semenova et al.~\cite[Propositions 2.1--2.2]{sem} optimize
+unnormalized outcome totals and obtain a convex profile in the
+overlap. In Standrik~\cite[Appendix A.1, equation 3]{sirt} the corresponding
+conditional contrast is analyzed. In Standrik~\cite[Section 1.2]{rapa} the
+double-entry term $K$ is exactly $M$ here. Maximizing the single-entry
+term at fixed ages can also be done by reversing the arms in the
+simultaneous layer bound of Theorem 2 in that paper. We make no novelty claim
+for the fixed-window formula.
+
+\topic{Where the extra constraint enters}
+Changing $a$ changes the very set of joint entrants. Earlier
+simultaneous results for a fixed entry set do not imply simultaneous
+optimality for different entry ages. Allowing $A$ to vary within a
+coupling changes the cost again. We give a small exact reduction for
+this cost, including interval-valued records, and a distinct ordered
+selection problem for a common pairing.
+
+Transport through finitely many intermediate labels is classical
+\cite[Lemma 2.2 and Theorem 2.1]{wol}. The contribution here is
+the specialized representation of the landmark, its boundary cases
+and the empirical consequences. We have not established a general
+priority claim. Appendix~\ref{sec:shared} tests simultaneous
+attainment and Appendix~\ref{sec:length-math} treats fixed duration.

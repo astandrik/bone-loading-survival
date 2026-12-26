@@ -1,0 +1,7 @@
+sex,mode,left,right,active,base,active_gain,saving,limits,M,D
+F,integer,14,39,3,301,46,347,0,618,1625
+F,real,14,39,3,303,45,348,1,617,1624
+F,endpoints,14,39,3,288,46,334,0,631,1638
+M,integer,23,24,0,253,0,253,0,-169,1304
+M,real,23,24,0,253,0,253,0,-169,1304
+M,endpoints,23,24,0,253,0,253,0,-169,1304

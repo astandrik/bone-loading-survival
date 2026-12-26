@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite this software version for the calculations and Lean proofs. Cite the preprint for the analysis."
+type: software
+title: "Bone loading and late survival in mice — analysis software and Lean proofs"
+authors:
+  - family-names: Standrik
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0004-3091-4951"
+version: "1.0.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/astandrik/bone-loading-survival"
+license: MIT
+keywords:
+  - bone loading
+  - mouse lifespan
+  - survival analysis
+  - partial identification
+  - sensitivity analysis
+  - Lean 4
+doi: "10.5281/zenodo.25651610"

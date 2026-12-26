@@ -1,0 +1,48 @@
+{
+  "article": {
+    "title": "Dynamic force sensing by bone delays aging and extends lifespan",
+    "doi": "10.1016/j.cmet.2026.09.020",
+    "pubmed": "https://pubmed.ncbi.nlm.nih.gov/42914985/",
+    "body": "https://www.sciencedirect.com/science/article/pii/S155041312600433X"
+  },
+  "assets": [
+    {
+      "item": "Data S1",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S155041312600433X-mmc2.zip",
+      "bytes": 1582919,
+      "sha256": "e72dfc1853d9c41d54a62f1cfe6b12e9921aae2e0333c321c2cf3ae74ebf3494",
+      "member": "Table. Detailed data.xlsx",
+      "member_bytes": 246856,
+      "member_sha256": "0447389a9a29e09f418a13190730d4715fe2e1ffbc529ddf8937c41651943ec1",
+      "sheet": "Figure 2",
+      "panel": "Figure 2K",
+      "rows": "82-85 and 88-92",
+      "columns": "A for labels, B through IG for 240 event slots",
+      "verified_date": "2026-12-26"
+    },
+    {
+      "item": "Figure 2",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S155041312600433X-gr2_lrg.jpg",
+      "bytes": 2621407,
+      "sha256": "cb80f1de0a32582495c181b7161a30d9a7050db1817fbf30bcf313b4223d05fe",
+      "verified_date": "2026-12-26",
+      "use": "Visual comparison of panel A and panel K"
+    }
+  ],
+  "projection": {
+    "path": "ages.csv",
+    "sha256": "bf14239554ee6fb941a01be28d005340b0594ffba25d1d2b73d737f4b9ffe750",
+    "n": 240,
+    "groups": {
+      "AM": "male control",
+      "AMD": "male DTAL",
+      "AF": "female control",
+      "AFD": "female DTAL"
+    },
+    "day": "Recorded death or end-of-life euthanasia age, in days",
+    "frequency": "Count at that event age within one sex and arm"
+  },
+  "scope": "The published article is licensed under CC BY 4.0. These are extracted, sorted event frequencies. The original article, source workbook and figure are not bundled. See DATA.md.",
+  "license_of_source": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Zhimin Zhang and coauthors, Cell Metabolism, 2026, doi:10.1016/j.cmet.2026.09.020, Data S1"
+}

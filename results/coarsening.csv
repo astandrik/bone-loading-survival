@@ -1,0 +1,7 @@
+sex,mode,M,E,min_age_M,records_M,min_age_margin,records_margin,M_bad_direction,M_example_at_one_less,E_max_at_one_less,min_age_M_controls,M_control_cap_913
+F,integer,618,1007,902,42,913,39,move_901_to_902,619,1006,914,632
+F,real,617,1007,902,42,913,39,move_901_to_902,618,1006,914,631
+F,endpoints,631,1007,902,42,914,39,move_901_to_902,632,1005,914,645
+M,integer,-169,1473,890,33,898,31,move_891_to_889,-170,1472,914,-161
+M,real,-169,1473,890,33,898,31,move_891_to_889,-170,1472,914,-161
+M,endpoints,-169,1473,890,33,914,28,move_891_to_889,-170,1472,914,-161

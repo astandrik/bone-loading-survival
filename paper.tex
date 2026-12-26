@@ -1,0 +1,117 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[paperwidth=7.75in,paperheight=10.8in,textwidth=5.5in,top=.90in,bottom=.90in,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{14364B}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{slate}{HTML}{516978}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Can survivor selection explain late-life gains in mice assigned to bone loading?},
+ pdfauthor={Anton Standrik},
+ pdfsubject={Survival comparisons with common and pair-specific landmarks}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Bone loading and late survival in mice}
+\fancyhead[R]{\small\sffamily\color{slate}Preprint}
+\fancyfoot[C]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{criterion}{Criterion}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{npbound}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\low}{\underline M}
+\newcommand{\tab}{\centering\small\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{5pt}}
+\newcommand{\txt}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\subpage}[1]{\clearpage\subsection{#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\linespread{1.11}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{1.6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\intextsep}{8pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\floatsep}{8pt}
+\clubpenalty=9000 \widowpenalty=9000
+\raggedbottom
+\renewenvironment{abstract}{\topic{Abstract}}{\par}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}SURVIVAL ANALYSIS\enspace / \enspace LONGEVITY}
+\hfill {\small\sffamily\color{slate}26 December 2026}\par\vspace{9pt}
+\noindent{\sffamily\color{ink}\bfseries\fontsize{20.2}{23.6}\selectfont
+Can survivor selection explain late-life\\
+gains in mice assigned to bone loading?\par}
+\smallskip\noindent{\large\sffamily\color{slate}Timing sensitivity in a reanalysis of 240 event ages}\par
+\smallskip\noindent{\bfseries Anton Standrik}\hfill
+{\small\href{https://orcid.org/0009-0004-3091-4951}{ORCID 0009-0004-3091-4951}}\par
+\medskip\hrule
+\begin{abstract}
+We ask which allocations of a late survival gain are compatible
+with the event ages in four groups of 60 mice in a study of
+dynamic tibial axial loading. Within sex we allow all pairings
+of the recorded arm distributions. We bound the contribution of
+hypothetical pairs in which both ages exceed a landmark. Actual
+individual exposure-end ages are unavailable.
+
+Between days 730 and 900, the female gain is 35.43 days per original
+mouse. At least 21.93 days (61.90\%) must come from pairs with two
+entrants. The corresponding male values are 26.90 and 5.08 days
+(18.90\%). The female lower share exceeds one half for every common
+start from 720 to 744 and end from 890 to 914.
+
+If each pair can have a start depending on both outcomes,
+the female lower share is 52.32\% at day 900 and 49.69\% at day 890.
+We give a simultaneous ordering across common windows and a
+single split of sorted ages for a moving window of fixed length. If both ends move to preserve 170 days of follow-up, the
+least fraction of paired mass that must depart from day 730
+to defeat a female majority is $173/840$ (20.60\%). Defeating
+male positivity requires $17/60$ (28.33\%).
+For these 170-day windows with starts in 720--744 and fixed
+control ages, the lower bound on joint days needs exact DTAL
+ages only below 902 in females and 890 in males, plus late counts.
+\end{abstract}
+\topic{What the bounds establish}
+These are statements about the published distributions, conditional on
+their completeness. In a model of 60 independent draws per arm from
+the observed female distributions, any uniformly valid 5\% test
+of a majority using only arm and event age has power at most
+18.74\% at 730--900 and 6.65\%
+with pair-specific starts ending at 900. These bounds do not estimate
+power in the animal study. The analysis cannot identify when a
+benefit arose or determine its mechanism.
+\topic{Guide}
+Sections~\ref{sec:data}--\ref{sec:prior} define the study and distinguish
+earlier results. Section~\ref{sec:results} gives common and movable dates.
+Sections~\ref{sec:width}--\ref{sec:budget} give fixed-duration
+bounds and critical fractions. Sections~\ref{sec:power}--\ref{sec:mixture} explain
+the power limits. Appendices~\ref{sec:routes}--\ref{sec:statistics}
+give proofs. Appendix~\ref{sec:inputs} lists all ages, and \ref{sec:ai} discloses AI use and software.
+\input{study}
+\input{evidence}
+\input{direction}
+\input{calendar}
+\input{duration}
+\input{uncertainty}
+\input{sampling}
+\input{discussion}
+\appendix
+\input{routes}
+\input{shared}
+\input{without}
+\input{order-prior}
+\input{harmproof}
+\input{fixedlength}
+\input{negative}
+\input{reference}
+\input{statistics}
+\input{inputs}
+\input{references}
+\end{document}

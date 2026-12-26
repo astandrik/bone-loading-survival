@@ -1,0 +1,165 @@
+{
+  "state": "Software v1.0.0 and the submitted preprint. These source ranges and type digests document proof scope and do not certify a translation from prose.",
+  "paper_sha256": "fa1fbea05407739f81524ba1bd9e73e80bcbb7c53b60f3ad8f640a8421d2c5e3",
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "files": {
+    "formal/Budget.lean": "59518b0b811be3115557ce3988933ae2596f8c2f5006077dc7ed6aefa4bd4be1",
+    "formal/Check.lean": "7aaeda34953f172aa5f219edde122075c25b6ed2ff38e296365af5645c28afeb",
+    "formal/CheckBudget.lean": "358f6104557d5ee1771f0cd4426038c7775a5e65af4fb0b14dc4dd56c8995fd6",
+    "formal/CheckDuration.lean": "b3532a46e11556c21e6a26b7d8a333b7d3d417a9f47f99f38f1d7208e37b248a",
+    "formal/CheckOrdering.lean": "809909b925bd3444cfb3c69250bfe3292da063d53dea8395b09da4f56a0eeb39",
+    "formal/CheckReference.lean": "78a3b7a8cc6846928f7c4183c0b27ae9cca828132ad0c3f6a70cf0e59e6cd358",
+    "formal/CheckSplit.lean": "b7fa7bcbeaad6b8f1bc855933e7ad0360fac4e922d35b3aed62cac2233ab851f",
+    "formal/Duration.lean": "ecd181ab51e51cda57f1a12579a63b5d4d06a8e471707118d3bc893030cac0f4",
+    "formal/Landmark.lean": "f1e656d099444b960a4cc3ee1002e164a41365f05ba9808af3a0d54de6474889",
+    "formal/Ordering.lean": "992270fee581111d66e9fcb7976204289eb34549ca4075326a488d48979c4640",
+    "formal/Reference.lean": "f4313edb5920fb719599bd1b1cf9830b63edab91b11a93efc8e7acd0d811c84d",
+    "formal/Split.lean": "d9f38eea92f56d7194e1d042a3202d104493964e434bf0da245d62939060e3a4",
+    "formal/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "comparisons": {
+    "Ordering": {
+      "sources": [
+        {
+          "file": "ordering.tex",
+          "first_line": 7,
+          "last_line": 27,
+          "sha256": "261cf6073f9ba95581bfcc85df6391134250de4ae778dcc736bb0ff3670d3668"
+        },
+        {
+          "file": "ordering.tex",
+          "first_line": 87,
+          "last_line": 108,
+          "sha256": "3f6bee752d970caa2b039bd28cbd9006de76d7d16d753867d9a5b29dd003e28f"
+        }
+      ],
+      "declarations": [
+        {
+          "export": "Ordering.exchange",
+          "first_line": 39,
+          "type_sha256": "f89850972899b1383bfdb26edda6343a2b6ce2f86e61125414b04165279aa2fa"
+        },
+        {
+          "export": "Ordering.simultaneous",
+          "first_line": 156,
+          "type_sha256": "5219e7ed6cc6b49887a3ffb14be97958a0ded30f21fc6cbeb3ceae6bfa281d31"
+        },
+        {
+          "export": "Ordering.positiveLayer",
+          "first_line": 166,
+          "type_sha256": "b09bf43a18ac124627ce4dcfa1254ebc4976be0a20b0dc4c0c860a5b81412ef8"
+        }
+      ],
+      "contract": "formal/CheckOrdering.lean"
+    },
+    "Split": {
+      "sources": [
+        {
+          "file": "split.tex",
+          "first_line": 1,
+          "last_line": 54,
+          "sha256": "528d80fd7ad05a298a6e2ee2e1265901d8d7cdf269f6f6b1e4744ea58f7fd2a4"
+        },
+        {
+          "file": "split.tex",
+          "first_line": 86,
+          "last_line": 125,
+          "sha256": "4e06e8ea82f2b7d55c18323160ef2390b1ec2e64ce013d5793f34e0901cf305b"
+        }
+      ],
+      "declarations": [
+        {
+          "export": "Split.singleSplit",
+          "first_line": 165,
+          "type_sha256": "e101ed6c43b1bcf580906e51bfa8d11fe0dde325075f798ec55b66096c984f48"
+        },
+        {
+          "export": "Split.blocks",
+          "first_line": 180,
+          "type_sha256": "1f31869caf26619aa5282d0d3f25317b376dbd903fdf374bba36157ae283ddb9"
+        },
+        {
+          "export": "Split.increment",
+          "first_line": 221,
+          "type_sha256": "f52ccd71dc05c47c28f9ac38d39fa66d61c1fef93d2fbea25b38889b14ba3552"
+        },
+        {
+          "export": "Split.optimalCount",
+          "first_line": 257,
+          "type_sha256": "06f3cb15204cc79d0ae04b05e5a318b67c82e43997232db634876472a960ef3d"
+        }
+      ],
+      "contract": "formal/CheckSplit.lean"
+    },
+    "Duration": {
+      "sources": [
+        {
+          "file": "split.tex",
+          "first_line": 128,
+          "last_line": 227,
+          "sha256": "62d350fb954ec7a6ec5875c607e2d7119c4674aed3a3423c97737464a956b39b"
+        },
+        {
+          "file": "duration.tex",
+          "first_line": 1,
+          "last_line": 44,
+          "sha256": "cbf9feafd0308226e19105e70a9d6cb5d5da0a663e311ee4a56b670b74f6424b"
+        },
+        {
+          "file": "lateproof.tex",
+          "first_line": 1,
+          "last_line": 27,
+          "sha256": "67922b26ff0cb8664ef8117e12a0e909eaeaf82c5144c6886533507e1fbff768"
+        }
+      ],
+      "declarations": [
+        {
+          "export": "Duration.jointPrice",
+          "first_line": 86,
+          "type_sha256": "2fe1da5eee6a532afec3f1d41745802cf44f1b3f18c468e1e3f64c8dc1d18ccf"
+        },
+        {
+          "export": "Duration.singlePrice",
+          "first_line": 106,
+          "type_sha256": "8473845ea4cf1a43eeb2696ce5e3577b82f8ca4df5689ba61aa26a30b24a4764"
+        },
+        {
+          "export": "Duration.sumPrices",
+          "first_line": 134,
+          "type_sha256": "6584e51b9ade54da253a548b6e08411d2dfe8998dcd02231d8e8712239ddd8eb"
+        },
+        {
+          "export": "Duration.boundFWhole",
+          "first_line": 194,
+          "type_sha256": "16bfb06c9a52ddfad4c68b764083935eb11fb6336440745ebc27617f200b86b4"
+        },
+        {
+          "export": "Duration.boundFClosure",
+          "first_line": 215,
+          "type_sha256": "d7f83825de8c9b71ed9ce72139ea20ca3d3efd9ace56429035195d781ba9e40c"
+        },
+        {
+          "export": "Duration.boundFEnds",
+          "first_line": 236,
+          "type_sha256": "f876dbe3b73b2939f089d76de62aa26dbbe74e971f1abefef6afae237ccd9931"
+        },
+        {
+          "export": "Duration.boundMWhole",
+          "first_line": 257,
+          "type_sha256": "3087894527ccf2728e9765a59bda88a776044e497bf6083d36a3eb5cff233b3e"
+        },
+        {
+          "export": "Duration.boundMClosure",
+          "first_line": 278,
+          "type_sha256": "23f3ab806d4a5aec885b81dcc698ca79e18a0c106376d35a5ed6da22f8e7bca1"
+        },
+        {
+          "export": "Duration.boundMEnds",
+          "first_line": 299,
+          "type_sha256": "9757069c918ef68315b49c9cbc437740547e92d246f045601e439a4b1fc38de6"
+        }
+      ],
+      "contract": "formal/CheckDuration.lean"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+\subpage{A compatibility test with no reserve assumption}\label{sec:graph}
+We now allow \emph{any} finite list of windows with positive weights.
+No overlap of the windows or supply of very late ages is required.
+For a start $a$ and a layer $a\le t<b$ write
+\[
+ \begin{gathered}
+ m=\#(X\le a),\qquad d=\#(Y\le a),\qquad
+ k=\#(X\le t),\qquad l=\#(Y\le t),\\
+ p=\min(m,n-l,k-d).
+ \end{gathered}
+\]
+Counts for a coupling are in units of one slot. Put
+$U=\#(X\le a,Y>t)$, $V=\#(Y\le a,X>t)$.
+The layer of $nM$ is $k-l-U+V$. Clearly $U-V\le m,n-l$.
+Also $U+d-V\le k$ by counting disjoint portions of $X\le t$.
+
+\topic{The known single-start bound}
+The minimum layer $k-l-p$ is attainable for every $t$ at once
+\cite[Theorem 2, with arms reversed]{rapa}. For completeness, choose
+$q$ between $\max(0,m-d)$ and $\min(m,n-d)$. Send $q$ early
+controls to the largest $q$ DTAL ages. Send the other $m-q$
+to early DTAL ages and the remaining early DTAL ages to the
+smallest eligible controls above $a$. Then
+\[
+ U-V=\min(q,n-l)-(q-(k-d))_+ .
+\]
+This expression is largest between $n-l$ and $k-d$, in either
+order. As $t$ increases the first endpoint decreases and the second
+increases. The closed intervals intersect pairwise and hence have a
+common point. Choose an integer point and project it onto the allowed $q$ interval.
+The lower constraint never exceeds the larger endpoint. The upper
+constraint can only truncate the optimal value at $m$. Thus the
+same $q$ attains $p$ at every layer. Integrating preserves sharpness.
+
+\topic{A local test for equality}
+The difference from this minimum is $p-U+V$. The next page
+represents it by a sum of binary penalties on the individual
+edges. This makes it possible to test compatibility across different
+starts using the observed dates alone.
+
+\subpage{Which pairings can minimize every window?}\label{sec:hall}
+For each layer choose one minimizing row for \emph{all} edges.
+In a tie we use the first active row from the top. Mark $(x,y)$
+if either event in that row occurs.
+\begin{center}\tab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Active value $p$ & First event & Second event\\
+\midrule
+$m$ & $x\le a,\ y\le t$ & $y\le a,\ x>t$\\
+$n-l$ & $y>t,\ x>a$ & $y\le a,\ x>t$\\
+$k-d$ & $a<x\le t,\ y>a$ & $x\le a,\ a<y\le t$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Define $S_{ij}$ by integrating the mark on $(X_i,Y_j)$ over
+each window and summing with its weight. Keep only edges with
+$S_{ij}=0$ in a bipartite graph.
+
+\begin{theorem}[Obstructions across starts]\label{thm:graph}
+For every permutation $\pi$,
+\[
+ n\sum_j w_j(M_j(\pi)-\low_j)=\sum_{i=1}^n S_{i,\pi(i)}.
+\]
+A common minimizer, even allowing fractional matching, exists
+exactly when every subset of DTAL slots has at least as many
+control neighbors. If the largest zero-edge matching has size
+$k_0$, at least $n-k_0$ slots of mass must use positive-cost
+edges for this fixed matrix. This bound is attainable.
+\end{theorem}
+\begin{proof}
+The two events in each row are disjoint. The first two rows count
+$m-U+V$ and $n-l-U+V$. The last counts what remains of $X\le t$
+after removing the $U$ and $d-V$ portions. Integrate and apply
+the simultaneous single-start bound. Nonnegative costs make
+zero excess equivalent to using only retained edges. The assignment
+theorem reduces fractional plans to permutations, and Hall's
+theorem \cite{hall} gives the criterion. Complete any maximum
+zero-edge matching on the remaining slots, using positive edges.
+\end{proof}
+
+In the full grid, DTAL ages 693 and 722 in females have no
+neighbors under the stated rule. The largest matching has size 58. In males, ages
+654, 666, 709 and 719 have just three possible partners in total,
+754, 754 and 759. The largest matching has size 59.
+
+The total cost of any permutation and existence of a perfect
+zero-edge matching are invariant to tie resolution. The size
+of a smaller matching need not be. Taking the last active row
+gives 57 for females. Alternating first and last by parity of the
+start gives 56. The male size remains 59 in these checks.
+
+\input{ordering}

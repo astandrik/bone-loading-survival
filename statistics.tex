@@ -1,0 +1,89 @@
+\page{Dual scores and an exploratory test}\label{sec:statistics}
+For the fixed-end model put $H=b-\ell$, $h=u-\ell$ and use the
+clipped ages of Appendix~\ref{sec:routes}. In a single common
+window set $\ell=u=a$. This appendix provides the scores used
+for edits and for the nearby null distributions.
+
+\topic{A certificate used for robustness}
+For any $0\le v\le H-rh$, take the three prices in
+\eqref{eq:dual} to be $(0,H,v)$. The contribution to $M-rD$ of a pair is
+bounded below by $P_v(y)-Q_v(x)$ where
+\begin{equation}\label{eq:price}
+\begin{aligned}
+ P_v(y)&=\begin{cases} (1-r)y&y>0,\\ v&y=0,\end{cases}\\
+ Q_v(x)&=\begin{cases} H-rx&x\le h,\\
+ \max\{(1-r)x,\,v-r(x-h)\}&x>h .
+ \end{cases}
+\end{aligned}
+\end{equation}
+Indeed these are the two separate minima in \eqref{eq:dual},
+with a sign reversal on the control side. Both scores lie in $[0,H]$.
+Under Proposition~\ref{prop:cap} take $v=x_{m+d}-rh$ when $d>0$,
+and zero otherwise. The ordered assignment then attains equality.
+The same price remains a lower certificate if an age changes.
+
+\topic{From scores to an edit bound}
+For integer ages here, the smallest DTAL score is $\min(v,1-r)$,
+at zero or one day. The largest control score is $H$, at zero.
+Thus a single DTAL replacement can lose at most
+$P_v(y)-\min(v,1-r)$. A control replacement can lose at most
+$H-Q_v(x)$. The sum of the $k$ highest losses covers even changes
+on both sides of one pair.
+
+For example, for female majority at the fixed start of 730 the
+initial summed $M-D/2$ is 253. At the attaining price, subtracting
+the largest loss leaves at least $193/2$. Replacing the control
+ages 757 and 768 by 730 instead permits $60M=1052$ and $60D=2191$.
+The threshold is therefore exactly two freely replaced records.
+The file \txt{edits.csv} gives the other price bounds and witnesses.
+
+\subpage{Can one test the contribution directly?}\label{sec:bet}
+For comparison, suppose the marginal laws are unknown and each
+arm provides $n$ observations. For a fixed price $v$, let
+$A_i=P_v(y_i)/H$ and $B_i=Q_v(x_i)/H$ from \eqref{eq:price}.
+The population null $L_r\le0$ implies $\E A\le \E B$.
+A single fixed price can lose information. For $H=100$, $h=0$,
+$r=1/2$, $v=25$ and $(x,y)=(1,2)$ the margin is $1/2$ but the
+unnormalized scores are $1$ and $24.5$. For related inference
+with dual bounds see \cite[Theorem 2.1]{ji}.
+With fixed $0\le\lambda,\gamma\le1$, consider the bounded-score
+betting construction \cite{bet}, as in \cite[Section 7]{rapa}
+\[
+ T=\prod_{i=1}^n [1+\lambda(A_i-\gamma)]
+              \prod_{i=1}^n [1+\lambda(\gamma-B_i)] .
+\]
+If observations have the stated arm marginals and form independent
+blocks of at most $g$ observations across the combined sample,
+then $\E T^{1/g}\le1$ under the null. Indeed apply H\"older within
+each block, padding with ones \cite[Theorem 2.2]{pelekis}.
+A shared factor across arms must also respect the block limit. Multiplying across blocks leaves
+the product of marginal factor means raised to $1/g$. The two
+arm means of the factors sum to at most two and their product is
+at most one. Markov's inequality gives a threshold $1/\alpha$
+for $T^{1/g}$, provided all choices are fixed in advance.
+
+\begin{table}[ht]\tab
+\caption{\textbf{Illustrative values of $T$ at end 900.} We use
+$v=H/4$, $\lambda=3/4$, $\gamma=3(1-r)/4$. These choices followed
+data inspection.}\label{tab:bet}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Sex & Start & $r=0$ & $r=1/2$\\
+\midrule
+Female & 730 & 24.924 & 0.753\\
+ & By pair & 9.313 & 0.265\\
+Male & 730 & 0.217 & 0.013\\
+ & By pair & 0.122 & 0.008\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Only one product exceeds 20. It falls to 4.99 for $g=2$ and
+misses a threshold of 40 for testing both sexes at 5\% familywise.
+For a claim requiring positivity in \emph{every} prespecified
+common grid window, the minimum product would itself be valid
+under a union null. The female minimum is 15.23. Choosing the
+maximum instead would require adjustment. These comparisons
+are exploratory. The study provides no justified block bound or
+prospective choice of scores.
+

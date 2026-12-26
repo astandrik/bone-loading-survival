@@ -1,0 +1,9 @@
+sex,rule,maximum_zero_matching,deficiency,total_excess
+F,first,58,2,11250
+F,last,57,3,11250
+F,odd,56,4,11250
+F,even,56,4,11250
+M,first,59,1,9400
+M,last,59,1,9400
+M,odd,59,1,9400
+M,even,59,1,9400

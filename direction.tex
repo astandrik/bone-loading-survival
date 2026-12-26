@@ -1,0 +1,44 @@
+\subpage{How much depends on allowing earlier DTAL events?}\label{sec:harm}
+The separate groups cannot tell us whether any given mouse would
+have died earlier under one assignment. We therefore vary the
+restrictions on possible pairings for the fixed 730--900 window.
+Write $K=60P(Y\le730<X)$ for control-only entry and
+$H_-=60P(Y<X)$ for any earlier DTAL event. These measures count
+hypothetical slots. In particular $K\le H_-$.
+
+\begin{table}[ht]\tab
+\caption{\textbf{Lower share under progressively stronger restrictions.}
+A directional plan requires $Y\ge X$ for every pair. The restrictions
+are assumptions, not consequences of randomization.}\label{tab:direction}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Restriction & Female & Male\\
+\midrule
+None & $1316/2126=61.90\%$ & $305/1614=18.90\%$\\
+$K=0$ & $1616/2126=76.01\%$ & $1104/1614=68.40\%$\\
+$H_-=0$ & $1783/2126=83.87\%$ & $1408/1614=87.24\%$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Both empirical pairs of marginals admit a directional plan. At
+equal ranks the smallest gaps are 22 days in females and 23 in
+males. With $K=0$ the overlap equals the control entrant count,
+so the first restriction follows by trimming. For $H_-=0$, let
+$G(t)=\#(X\le t)-\#(Y\le t)$. The directional transport of Nutz
+and Wang \cite[Corollary 2.4]{direction} maximizes
+$60P(X\le a,Y>t)$ at $\inf_{a\le z\le t}G(z)$ simultaneously
+for $a\le t$. Since $Y\ge X$ excludes control-only entry,
+\[
+ 60\low_{\rm dir}=\int_a^b
+   \left(G(t)-\inf_{a\le z\le t}G(z)\right)\,dt .
+\]
+
+\topic{How soon the male majority can fail}
+The sharp fraction for the control-only restriction is
+$287/8460=3.39\%$. Counting all earlier DTAL events instead
+gives $569/8460=6.73\%$. In whole slots the thresholds are
+three and five, respectively. Appendix~\ref{sec:harm-proof}
+proves both statements. Neither number estimates the frequency of
+individual harm. Both concern the \emph{ordering of event ages}
+at a fixed window. Section~\ref{sec:budget} instead varies dates.

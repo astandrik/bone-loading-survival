@@ -1,0 +1,41 @@
+\subpage{A threshold for earlier events in the male comparison}\label{sec:harm-proof}
+Use the fixed window 730--900. The 60 male slots have nine
+early controls and six early DTAL events. The gap summed over
+slots is 1,614 days. A plan with $K$ control-only entries has
+$K+3$ DTAL-only entries. Let $u$ count the part of the DTAL
+events at 747 and 749 assigned to early controls. All counts
+may be fractional.
+
+The smallest positive control durations are 24, 24 and 29.
+The lost control days are thus at least $29K-10$, allowing the
+two shortfalls of five. Each of the $u$ short DTAL-only entries
+gives up at least 151 days of possible credit relative to the cap
+of 170. Therefore
+\[
+ 60M\ge1614-170(K+3)+151u+29K-10
+      =1094-141K+151u .
+\]
+Both short DTAL ages fall below the earliest entering control
+age of 754. The remaining $2-u$ units therefore have $Y<X$.
+Adding the $K$ control-only entries gives $H_-\ge K+2-u$.
+Substitution yields the two bounds
+\[
+ 60M\ge1094-141K,\qquad
+ 60M\ge1376-141H_-+10u .
+\]
+
+\topic{Witnesses using the sorted lists}
+For $K=2$ or 3 use one-based ranks. Put the first $6-K$ controls
+against the same DTAL ranks. Match controls $7-K$ through 9 to
+DTAL ranks 30 through $32+K$ in order. Send controls 10 through
+$9+K$ to DTAL ranks $7-K$ through 6. Assign controls 29 and 30 to
+DTAL ranks 7 and 8. Pair all remaining records in order. Each
+construction has $u=0$. The two triples $(K,H_-,60M)$ are
+$(2,4,812)$ and $(3,5,671)$.
+
+Half of the gain is 807. Using weight $5/141$ on the second
+witness and the rest on the first reaches 807 and gives the
+fractions in Section~\ref{sec:harm}. The lower bounds prove
+necessity. They also prove the corresponding
+whole-slot thresholds. The unrestricted minimum can be much
+smaller without identifying a single individual counterfactual.

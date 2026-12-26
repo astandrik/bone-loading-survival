@@ -1,0 +1,28 @@
+; Signed lower share, Appendix C. The first query must have no solution.
+; The next one lowers the zero-column price allowance by one.
+(set-logic QF_LRA)
+(declare-const x Real)
+(declare-const y Real)
+(declare-const s Real)
+(assert (and (<= 0 x 194) (<= 0 y 194) (<= 0 s 24)))
+(define-fun low ((a Real) (b Real)) Real (ite (< a b) a b))
+(define-fun high ((a Real) (b Real)) Real (ite (> a b) a b))
+(define-fun time ((t Real)) Real (low 170 (high 0 (- t s))))
+(define-fun d () Real (- (time y) (time x)))
+(define-fun m () Real (ite (and (> x s) (> y s)) d 0.0))
+(define-fun p () Real
+ (ite (= y 0) (* 1141.0 46)
+      (low (* 1310 (low 170 y)) (+ (* 1141 170) (* 169 (high 0 (- y 24)))))))
+(define-fun q ((z Real)) Real
+ (ite (<= x 24) (* 1141.0 170)
+      (high (* 1310 x) (+ (* 169 x) (- (* 1141 46) z)))))
+(define-fun violation ((z Real)) Bool (> (- p (q z)) (+ (* 1141 m) (* 169 d))))
+(push)
+(assert (violation 0))
+(check-sat)
+(pop)
+(push)
+(assert (violation 1))
+(check-sat)
+(pop)
+(exit)

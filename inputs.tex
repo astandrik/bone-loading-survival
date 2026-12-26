@@ -1,0 +1,137 @@
+\page{Numerical inputs and verification}\label{sec:inputs}
+\topic{All recorded event ages in days}
+These are the four marginal lists from Figure 2K of Zhang et
+al.~\cite{zhang}, sorted separately. Read each block from left
+to right, then top to bottom. The first column gives the first
+rank on that row. Repeated ages indicate distinct records.
+Ranks across groups do not refer to the same mouse.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.02}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r*{10}{r}@{}}
+\toprule
+\multicolumn{11}{@{}l}{\textbf{Female control} (AF)}\\
+\textcolor{slate}{1} & 644 & 663 & 711 & 718 & 727 & 743 & 757 & 768 & 768 & 784\\
+\textcolor{slate}{11} & 792 & 799 & 806 & 811 & 811 & 811 & 819 & 819 & 824 & 824\\
+\textcolor{slate}{21} & 825 & 825 & 829 & 836 & 836 & 837 & 837 & 843 & 847 & 851\\
+\textcolor{slate}{31} & 852 & 855 & 863 & 865 & 873 & 874 & 886 & 886 & 894 & 897\\
+\textcolor{slate}{41} & 897 & 900 & 900 & 901 & 902 & 910 & 930 & 934 & 935 & 935\\
+\textcolor{slate}{51} & 947 & 962 & 989 & 989 & 1007 & 1007 & 1023 & 1026 & 1130 & 1133\\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{Female DTAL} (AFD)}\\
+\textcolor{slate}{1} & 693 & 722 & 733 & 753 & 767 & 796 & 828 & 847 & 857 & 874\\
+\textcolor{slate}{11} & 876 & 879 & 884 & 886 & 889 & 892 & 899 & 901 & 902 & 911\\
+\textcolor{slate}{21} & 912 & 916 & 918 & 920 & 920 & 929 & 935 & 948 & 950 & 953\\
+\textcolor{slate}{31} & 957 & 961 & 970 & 971 & 972 & 976 & 981 & 986 & 987 & 992\\
+\textcolor{slate}{41} & 1010 & 1010 & 1015 & 1020 & 1025 & 1026 & 1030 & 1033 & 1039 & 1054\\
+\textcolor{slate}{51} & 1054 & 1057 & 1071 & 1072 & 1102 & 1121 & 1131 & 1147 & 1195 & 1219\\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{Male control} (AM)}\\
+\textcolor{slate}{1} & 561 & 643 & 663 & 669 & 687 & 690 & 698 & 701 & 728 & 754\\
+\textcolor{slate}{11} & 754 & 759 & 766 & 766 & 802 & 802 & 807 & 807 & 807 & 809\\
+\textcolor{slate}{21} & 813 & 813 & 814 & 814 & 819 & 827 & 827 & 831 & 833 & 836\\
+\textcolor{slate}{31} & 843 & 844 & 851 & 851 & 855 & 855 & 867 & 867 & 869 & 869\\
+\textcolor{slate}{41} & 873 & 877 & 877 & 880 & 883 & 888 & 894 & 894 & 899 & 899\\
+\textcolor{slate}{51} & 902 & 913 & 924 & 942 & 953 & 984 & 993 & 1010 & 1035 & 1046\\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{Male DTAL} (AMD)}\\
+\textcolor{slate}{1} & 654 & 666 & 709 & 719 & 722 & 726 & 747 & 749 & 768 & 778\\
+\textcolor{slate}{11} & 805 & 816 & 827 & 831 & 831 & 831 & 842 & 843 & 846 & 848\\
+\textcolor{slate}{21} & 854 & 860 & 860 & 863 & 864 & 865 & 884 & 891 & 896 & 904\\
+\textcolor{slate}{31} & 904 & 908 & 914 & 924 & 924 & 925 & 927 & 932 & 936 & 938\\
+\textcolor{slate}{41} & 938 & 943 & 944 & 944 & 945 & 946 & 953 & 954 & 955 & 963\\
+\textcolor{slate}{51} & 965 & 976 & 990 & 1003 & 1013 & 1030 & 1054 & 1087 & 1164 & 1207\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The worksheet has 240 event marks of value 1. A pooled display
+and the four-arm display agree as multisets by age and treatment.
+The projection does not recover entry dates or individual causes
+of death.
+
+\subpage{Reconstructing the calculations}\label{sec:record}
+\topic{Window conventions}
+Use strict entry. An event on day $a$ receives no duration.
+An event on day $b$ receives $b-a$ days. Use the listed arms
+independently. The common grid is the Cartesian product of the
+25 integer starts 720--744 and the 25 ends 890--914. A value
+immediately below an integer start retains entry for an event at
+that integer. If a departure is penalized, the left limit at the
+reference pays the penalty. The reference point itself does not.
+
+\topic{Repeated draws}
+Use NumPy 2.4.6, Generator with PCG64, seeds 2026122601 for
+females and 2026122602 for males. Within sex draw 200 successive
+arrays of independent uniform integer indices with shape
+$(500,2,60)$, low 0 and high 60 excluded. The middle axis is
+control then DTAL. Apply each index to the sorted list starting
+at index zero. Reoptimize with repetition and use quantiles with
+linear interpolation at 0.025, 0.5 and 0.975. For a majority count
+a success only if the denominator is positive for all tested
+choices and the lowest doubled margin is strictly positive.
+Divide successes by all 100,000 replicates.
+
+\topic{A local kink at the empirical law}
+In the female table shift a signed mass $\epsilon$ from a late
+DTAL event reaching the cap to the earliest DTAL event. Near zero
+the late-count condition persists. At start 730 the two control
+durations allocated to early DTAL events are 13 and 27. The next
+duration is 38. Hence the left and right derivatives of $L_r$ are
+$-170(1-r)+27$ and $-170(1-r)+38$. With pair-specific starts and
+fixed end 900 the corresponding derivatives are $-156(1-r)+13$
+and $-156(1-r)+24$. These follow by rational splitting in
+Proposition~\ref{prop:cap} or integrating the corresponding
+quantile segment. Both differences are 11 days per unit mass.
+
+This gives a concrete reason to examine differentiability before
+interpreting resampling quantiles as confidence limits
+\cite[Theorem 3.1]{fang}. We have not established a general
+bootstrap consistency or inconsistency claim here.
+
+\subpage{Author, software, verification and AI use}\label{sec:ai}
+\topic{Author contribution and responsibility}
+\href{https://orcid.org/0009-0004-3091-4951}{Anton Standrik}
+posed the research question, directed the investigation and
+personally checked the proofs, results, code and figures. He takes
+responsibility for the study and its contents.
+
+\topic{Artificial intelligence}
+OpenAI GPT-6 in Codex contributed substantially to the mathematical
+formulation, proofs, literature searches, implementation, statistical
+analysis and interpretation. It wrote and ran the programs, formalized
+selected results in Lean, drew the figures from computed data, and
+drafted and revised the text and release materials.
+
+Two separate \href{https://github.com/alphaXiv/OpenResearch}{OpenResearch}
+conversations used GPT-6.3 Astra. The first worked from the published
+source, then checked the manuscript and calculations. It contributed
+the transformed trimming identity, the positive-margin criterion,
+strict-boundary examples and checks of timing and power claims.
+The second initially received only the earlier manuscript. It
+and the local analysis independently obtained the two ordering
+passes and the single-split algorithm. It also contributed the joint
+weak hazard order comparison, the negative-ratio certificate,
+the directional sensitivity suggestion, a derivative example and
+counterexamples concerning monotonicity and the union of levels.
+The AI reviews did not constitute independent human peer review.
+
+\topic{Source and software}
+The four lists in Appendix~\ref{sec:inputs} were extracted, grouped
+and sorted from Zhang et al.~\cite{zhang}, Data S1, Figure 2K
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+The figures are our own calculations. Hypothetical pairings and
+dates are mathematical constructions. No new animals were studied.
+The \href{https://github.com/astandrik/bone-loading-survival}{GitHub repository}
+and \href{https://doi.org/10.5281/zenodo.25651610}{Zenodo software archive,
+version 1.0.0} contain code, input checks and numerical certificates.
+
+\topic{What the checks cover}
+Lean checks selected integer price bounds, departure witnesses,
+finite ordering, split and layer lemmas, and six projected optima
+including left limits at integer knots. SMT checks specific real
+inequalities. R cross-checks numerical results. Data import, the
+general age reduction, the passage to real shifts and general
+probability laws, and the statistical conclusions rely on separate
+arguments. There is no full formalization of the article.

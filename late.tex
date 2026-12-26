@@ -1,0 +1,44 @@
+\subpage{How many late ages must be recorded exactly?}\label{sec:late}
+Consider the 170-day window with starts allowed anywhere from day
+720 through 744. Keep every control age fixed. At a chosen whole
+day $c$, replace each DTAL event age at least $c$ by the statement
+“at least $c$.” All those slots remain in the analysis. Their
+ages can vary independently over the entire remaining range.
+We ask for exact preservation of a numerical bound under
+\emph{every} such completion. This differs from estimating a mean
+with interval-censored sampling \cite{wmstinterval}.
+
+\begin{table}[ht]\tab
+\caption{\textbf{Earliest sufficient cutoff in the DTAL arm.}
+Parentheses give the number of the 60 ages that need only a
+lower limit. These cutoffs work both for integer starts and for
+the real-start infimum.}\label{tab:late}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Bound to preserve & Female & Male\\
+\midrule
+Infimum of $M$ & 902 (42)&890 (33)\\
+Infimum of $M-rD$, fixed $0<r\le1$ &913 (39)&898 (31)\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For example, the female whole-day minimum remains 618 days
+over 60 slots even if all 42 ages at or above 902 are known
+only to clear that cutoff. At 901 this is false. Increasing just
+the event at 901 to 902 is then allowed, and raises the minimum
+to 619. For males, allowing 891 to move to 889 changes the
+minimum from $-169$ to $-170$.
+
+The distinction between the two rows arises because $D$ can
+also change. For a majority we need the second row at $r=1/2$.
+If only the two endpoint starts 720 and 744 are allowed, the
+first row is unchanged but the second needs 914 in both sexes.
+
+\topic{Scope}
+The result is asymmetric. Holding DTAL fixed, coarsening the
+controls at 913 can change the minimum of $M$ in both sexes.
+The proof in Appendix~\ref{sec:lateproof} uses an attaining or
+limiting assignment and edge bounds. This retrospective calculation
+does not establish a follow-up schedule, a rule for dropping animals,
+or a threshold for a sampling test.

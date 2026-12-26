@@ -1,0 +1,106 @@
+\subpage{Explicit prices for the reference age of 730}\label{sec:direct}
+There is a shorter certificate for the two primary thresholds. It
+does not require choosing an optimal permutation from a solver.
+Use the coordinates of Appendix~\ref{sec:length-math}. Both age
+variables lie in $[0,194]$ after subtraction of 720 and clipping.
+Put $\hat t=\min(t,180)$ and $d_s(t)=\min(170,\pos{t-s})$.
+The reference shift is 10. Let $c_F$ be twice the joint term
+minus the gap and $c_M$ the joint term. These are different goals.
+
+\begin{proposition}[Three dates suffice]\label{prop:primary}
+With any starts in $[720,744]$, the critical departure masses for
+the female majority and male positivity assertions are respectively
+$173/840$ and $17/60$. Both are attained using only days 720, 730
+and 744, without any event tied to its start.
+\end{proposition}
+\begin{proof}
+Use the following row and column functions in \eqref{eq:exception}.
+For females take $\lambda=14$ and
+\[
+\begin{aligned}
+ u_F(x)&=\begin{cases}
+ -302 & x\le10,\\
+ -288 & 10<x\le24,\\
+ \min\{0,48-\hat x,x-37\} & x>24,
+ \end{cases}\\
+ v_F(y)&=\begin{cases}
+ 27 & y=0,\\
+ y-34 & 0<y\le10,\\
+ \hat y-48 & y>10.
+ \end{cases}
+\end{aligned}
+\]
+For males take $\lambda=10$ and
+\[
+\begin{aligned}
+ u_M(x)&=\begin{cases}
+ -134 & x\le24,\\
+ \min\{0,46-\hat x,56-x\} & x>24,
+ \end{cases}\\
+ v_M(y)&=\begin{cases}
+ 0 & y=0,\\
+ y-36 & 0<y\le10,\\
+ \hat y-46 & y>10 .
+ \end{cases}
+\end{aligned}
+\]
+For $x\le24$ the female lower price after penalty is at most
+$-170$, except when $10<x\le24$ and $s=10$. In that case
+$c_F\ge-14$ while the price is at most $-156$. The male price
+is nonpositive. If $c_M<0$, then $y<x\le24$ and the price is
+at most $-134$, below the possible loss.
+
+\clearpage
+\topic{Remaining controls and exact attainment}
+For $x>24$ the control always enters. If $y=0$, the female
+reference price is at most $\min(27,x-10)\le d_{10}(x)$. A
+departure reduces that score by at most 14 days. The male cost
+is zero. For $y>0$ and $s\ge y$ both prices are nonpositive and
+both costs are nonnegative. If $s<y\le10$ then
+$d_s(y)-d_s(x)\ge y-\hat x$, enough after the departure charges.
+
+When $y>10$ and both enter, at $s=10$ the difference equals
+$\hat y-\hat x$. Before 10 the reduction can be at most 10.
+After 10 the difference is at least $\hat y-x$, which is also
+at least $\hat y-\hat x-14$. Substitution proves both inequalities.
+The observed sums of the two prices are $-6638+6811=173$
+and $-5501+5671=170$. Thus $60C_F\ge173-14z$ and
+$60C_M\ge170-10z$ for $z$ slots departing from the reference.
+
+\begin{center}\tab
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ &\multicolumn{3}{c}{Count by start day}&&&\\
+\cmidrule(lr){2-4}
+Sex & 720 & 730 &744 & $60M$ & $60D$ & $60C$\\
+\midrule
+Female &1&48&11&998&1,991&5\\
+Female &1&47&12&984&1,977&$-9$\\
+Male &8&43&9&0&1,417&0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Here is a rank description of the plans. Use one-based indices. For
+females pair controls 1--6 with the last six DTAL ages in reverse,
+7--8 with 1--2 and 47--60 with 4--17. Use 720 on control 8 and
+744 on control 6 and the first 10 or 11 of controls 47--60.
+For males pair controls 1--9 with the last nine DTAL ages in reverse,
+10--15 with 1--6, 16--21 with 32--37 and 52--60 with 7--15.
+Use 720 on 14--21 and 744 on 52--60. Pair remaining ages in order
+and use 730 for every unspecified start.
+
+The female rows mixed with weights $9/14$ and $5/14$ give zero
+and $z=173/14$. The male row already gives zero at 17. Divide
+by 60 to obtain the stated fractions.
+\end{proof}
+
+\topic{Independent checks}
+In the supplement, \txt{Reference.lean} verifies the price bounds
+for integer shifts and replicated empirical lists and checks the
+three projected plans. The separate file \txt{prices.smt2} encodes
+the two edge inequalities over the entire real domain. Z3 found
+no violation of either inequality. Reducing either penalty by one
+day gives a violation. Neither solver reads the original workbook.
+Two independent parsers and explicit comparisons of the projected
+lists check that link.

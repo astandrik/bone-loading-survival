@@ -1,0 +1,58 @@
+# Evidence and verification map
+
+The following paths are relative to this directory. The reported checks refer to the supplied files. Independent implementations, mathematical arguments, an AI review and a Lean kernel replay answer different questions.
+
+## Source and eligibility
+
+The [publisher](https://doi.org/10.1016/j.cmet.2026.09.020) supplies the age and group marks. [Source details](inputs/sources.json) include hashes and links. The XML reader [source.py](code/source.py) checks the workbook hash before parsing. The secondary reader [verify_workbook.py](verification/verify_workbook.py) reconstructs group-by-age counts with openpyxl. Both yield the same [frequencies](inputs/ages.csv). The original ZIP and high-resolution figure were re-fetched for hash comparison. They are not included in the archive.
+
+Rows 83 and 88 of worksheet Figure 2 give the same sequence of 240 ages. Rows 84–85 label pooled treatment and rows 89–92 label sex by treatment. There is one mark of value 1 per column in each encoding. Sixteen treatment indicators disagree if joined by column without respecting age ties. All age-by-arm totals agree. No columns from other panels are claimed to identify the same mouse.
+
+## Claims and direct checks
+
+| Manuscript material | Primary calculation | Verification or limitation |
+|---|---|---|
+| Study and ages | [Cohorts](results/cohorts.csv) and [source parser](code/source.py) | The female DTAL central ages are 953 and 957. A recorded age of 561 in male controls needs enrollment context. |
+| Common 730–900 and other windows | [Fixed](results/fixed.csv), [all knots](results/grid.csv), [simple bound](results/simple.csv) | [Dense assignment](verification/direct.py) checks minima and maxima with signed integer potentials. Start limits below knots keep the old flags. |
+| Different starts at a common end | [Accounts](results/accounts.csv), [by end](results/paired.csv), [prices](results/prices.csv), [plans](results/witnesses.csv) | [Sorted formula](code/cuts.py), [price verification](code/prices.py), dense assignments and [no-tie plans](results/no_ties.csv). |
+| Age conventions | [Calendar](results/calendar.csv), [alternative ranges](results/landmarks.csv), [radius](results/radius.csv) | These are conventions and perturbations, with no claim about the true dates. |
+| Fixed duration and moving end | [Ordered merge](code/width.py), [values](results/width.csv), [plans](results/width_plan.csv) | [Direct check](verification/width_check.py) compares 4,071 small cases on three objectives each, then checks 18 dense assignment values in scientific mode. A left limit is explicitly flagged. |
+| Critical fraction by integer reference | [100 bounds](results/anchor.csv), [6,000 certificate rows](results/anchor_certificate.csv) | [Solver-free verification](verification/anchor_check.py) tests all 360,000 edge constraints against precomputed minima over integer ages and left limits. [Independent solution](code/calendar_budget.py) checks the optimum by value. |
+| Whole-slot thresholds | [50 thresholds](results/anchor_whole.csv), [730 witnesses](results/anchor_reference_witness.csv) | In each saved second plan, restore the listed slots to the reference. Recompute both margins and the departure count. A ceiling alone would only prove necessity. |
+| Small direct certificates | [Day 720](results/budget.csv), [day 730](results/reference.csv), [three complete permutations](results/reference_plans.csv) | [Explicit 730 prices](code/reference.py) check all knots and left limits. The plans use three integer dates. The weighted average of the 12- and 13-slot female plans uses weights 9/14 and 5/14. |
+| Same pairing across windows | [Shared sums](results/shared.csv), [assignment](results/shared_witness.csv), [stored dual](verification/shared_dual.csv) | [Algorithm](code/shared.py) and [direct check](verification/direct.py) use different methods. The checker accepts a tied alternative, rejects a repeated column and rejects a perturbed price. |
+| Compatibility and ordering | [Graph](results/compatibility.csv), [tie choices](results/active_rows.csv), [nested pairs](results/nested.csv) | [Independent permutation tests](verification/compatibility_check.py) check all 117,600 permutations in 4,900 small pairs of tables. The graph uses the first active row per layer. Its maximum matching size can change with another rule. |
+| Errors and deletions | [Symmetric](results/timing.csv), [witnesses](results/timing_witness.csv), [asymmetric](results/asymmetric.csv), [edits](results/edits.csv), [deletions](results/leave_one_out.csv) | [Exact network](code/routes.py), [dense direct checks](verification/direct.py), [directional-error checks](verification/review_check.py). These do not estimate errors in the source. |
+| Detection and sampling | [Marginal tests](results/fixed_tests.csv), [stability](results/bootstrap.csv), [scores](results/evidence.csv), [across windows](results/across_windows.csv) | [R script](verification/independent.R) cross-checks 1,250 windows, 50 movable-start outcomes, 16 products and the subset tail. It uses independent bootstrap draws. |
+| Fixed-end power ceilings | [Binomial](results/power_binomial.csv), [two arms](results/power.csv), [nearby failed inputs](results/power_controls.csv) | [Exact likelihood calculations](code/power.py) and [independent polynomial differentiation](verification/power_check.py) verify null couplings and ceilings. Decreasing any of six exact tilt factors by 0.00001 invalidates its null. |
+| Power under a departure budget | [13 cases](results/power_timing.csv) | [Rational enclosures](code/limits.py) and [direct rational chi-squared calculation](verification/limits_check.py) agree. The mixture is over single-draw distributions, followed by independent sampling. |
+
+## New in the second independent review
+
+| Claim | Reproduction | Boundary |
+|---|---|---|
+| Theorem 9, two quantile passes | [Projection](code/order.py), [examples](results/order_examples.csv), [direct checks](verification/order_check.py) | 43,750 small input arrays, 400 fractional cases and six empirical examples. In 16,779 small cases a layer strictly improved. A fixed point need not minimize all windows. |
+| Theorem 10, single active split | [Closed form](code/split.py), [six values](results/split.csv), [increments](results/split_increments.csv) and [independent tests](verification/split_check.py) | 20,100 exhaustive residual problems, 180 rational examples, then 3,921 full age problems including ties and limits. The older merge code is retained as a separate comparison. |
+| Weaker reserve condition | [Two systems of prices](code/duration_dual.py), [prices by slot](results/duration_prices.csv), [short summaries](results/duration_dual.csv) and [checks](verification/duration_check.py) | 16,922 of 40,974 small configurations meet the condition, including 4,103 outside the former reserve requirement. Also 600 fractional examples. No necessity claim. |
+| Upper-tail coarsening | [Boundaries](results/coarsening.csv), [direct certificate](code/coarsening.py), [opposing extremes](verification/coarsening_check.py) | 78 independently certified assignments. The unknown part is the tail of one arm. It still contributes its full count. Cutoffs are whole days. |
+| Directional and earlier-event restrictions | [Direction](results/direction.csv), [entry counts](results/control_only.csv), [two plans](results/harm_plans.csv), [endpoints](results/harm.csv) | [Calculation](code/direction.py) and [dense check](verification/direction_check.py). The restriction on an earlier DTAL event anywhere is stronger than the restriction on control-only entry. |
+| Negative ratio | [Plan and prices](results/male_negative.csv), [SMT inequality](verification/negative_ratio.smt2) | The minimum for males is −169/1141 for all three start sets. The quotient −169/1304 uses the joint-minimum plan and is not sharp for the ratio. |
+| Regularity and adverse examples | [Left and right slopes](results/slopes.csv), [controls](verification/boundaries.py) | The map can reverse a comparison. The union of price layers cannot be replaced by the larger of two individual lengths. A shift span exceeding the width can break the stated formula. |
+
+## Units and conventions
+
+- A slot has mass 1/60 in each sex. Unless a column states otherwise, totals in the fixed, by-pair, timing, reference and allocation tables are sums across 60 slots. In the deletion table both arms are independently normalized. Fractions are exact when written as numerator/denominator.
+- Positive contribution tests use the signed joint term. Majority tests use twice the joint term less the total gain and require positive denominators. Ratios above one or below zero are possible. The CSV fields `twice_joint_less_gap`, `min_grid_margin` and `pair_margin` use the doubled majority scale. The resampling figure divides the excess by two.
+- Integer and real departure budgets count mass that differs from the reference by any amount. The references themselves are integer days. Real starts include limits from below at knots. Exact failure for each critical mass is attained without using such a limit.
+- `timing.csv` reports the objective before multiplying by the integer scale. In particular, for a majority its lower column equals half the reported doubled margin. The six tilted distributions use exact decimal factors. The displayed power ceilings are rounded upward.
+- The within-arm resampling uses PCG64 seeds 2026122601 and 2026122602 in sex order F, M. Each repetition has 60 draws per arm. There are 100,000 repetitions per sex and four slower male fallbacks. No resamples are discarded. The stability frequencies are descriptive.
+
+## Formal coverage
+
+[Landmark](formal/Landmark.lean) and [its contract](formal/Check.lean) cover the fixed-end integer edge minimum, attaining date, label-price inequalities, aggregation and a denominator lower bound. [Budget](formal/Budget.lean) and [its contract](formal/CheckBudget.lean) check a general integer price bound, two aggregate lines at 720 and necessity for replicated female margins. [Reference](formal/Reference.lean) and [its contract](formal/CheckReference.lean) check both 730 price inequalities, the replicated-margin bounds, the departure constraints and three lists of witnesses.
+
+The [Lean runner](verification/lean.py) uses a clean destination, verifies explicit contracts and 32 declaration-level axiom reports, and runs fresh kernel replay on each module. It permits only the standard axioms of propositional extensionality, choice and quotient soundness. The plan evaluation in Reference needs no axioms. The additional modules check finite ordering, discrete split and increment lemmas, and six projected primal and dual duration problems. See the [source-by-source scope](FORMAL-SCOPE.md). The import of the biological data, network integrality, the general probability-law proof, the complete general age-to-layer reduction, the passage from the closure of knots to real ages and statistical claims are outside Lean. A [separate SMT encoding](verification/prices.smt2) checks the two primary price inequalities over real inputs. The verification code also separates the left limit at 730, which pays a penalty, from the actual point, which does not.
+
+## Reproducibility limits
+
+The observations are from one published experiment. Independent readers and algorithms cannot supply a missing enrollment date or identify an unobserved joint distribution. Nothing in the archive establishes human clinical effectiveness. For software versions and review scope see [Reproduction](REPRODUCE.md) and [Authorship and AI use](NOTICE.md).

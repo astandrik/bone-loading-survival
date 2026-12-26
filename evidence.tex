@@ -1,0 +1,126 @@
+\page{How much of the late gain requires two entrants?}\label{sec:results}
+For the common window in Figure~\ref{fig:observed}, $n=60$ per arm
+within sex. Table~\ref{tab:fixed} gives the full range over all
+pairings. A positive lower bound is stronger than a positive
+difference between the groups observed to enter. The two sets of
+observed entrants may differ in composition.
+
+\begin{table}[ht]\tab
+\caption{\textbf{Common start 730 and end 900.} Counts use 60 slots.
+Days use the original denominator. The last row divides the lower
+endpoint by the observed gap.}\label{tab:fixed}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quantity & Female & Male\\
+\midrule
+Control events through 730 & 5 & 9\\
+DTAL events through 730 & 2 & 6\\
+Joint entrants, possible counts & 53--55 & 45--51\\
+Gain $D$ in days & 35.43 & 26.90\\
+Joint contribution $M$ in days & 21.93 to 37.32 & 5.08 to 34.20\\
+Lower share $\low/D$ & 61.90\% & 18.90\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\topic{An arithmetic check}
+For females the total gain is 2,126 days across the 60 slots.
+Single DTAL entrants can account for at most $5\cdot170$ days.
+Even ignoring any offset, $2{,}126-850=1{,}276$ exceeds half
+the gain. To reach the cap on all five slots, send the two early
+DTAL ages to the shortest available positive control durations,
+13 and 27 days. Proposition~\ref{prop:cap} gives
+\[
+ 60\low_F=2{,}126-850+40=1{,}316,\qquad
+ 60\low_M=1{,}614-1{,}530+221=305.
+\]
+The conditional lower contrasts at the smallest overlap are
+$1{,}316/53=24.83$ and $305/45=6.78$ days. The upper endpoints
+of $M$ can exceed $D$ because single control entrants contribute
+negative days to $D-M$.
+
+\topic{What pooling changes}
+Preserving sex in every pairing gives a pooled lower share of
+$1{,}621/3{,}740=43.34\%$. Relaxing this restriction gives
+$1{,}587/3{,}740=42.43\%$. Neither calculation tests a difference
+between sexes. Moving the common window to 900--1,000 also changes
+the question. Both lower contributions are then negative, at
+$-723/60$ and $-469/60$ days.
+
+\subpage{How the age convention changes the answer}\label{sec:dates}
+At each common start 720--744 and end 890--914, both sexes have a
+strictly positive lower contribution. The smallest female share is
+$523/932=56.12\%$, at $(743,890)$. Even the crude bound ignoring
+the offset there is $491/932$. In males, lower shares run from
+about 14.28\% to 30.06\% on the integer grid. The continuous supremum
+is 30.09\%. A single male permutation also defeats
+the majority at all 625 integer windows. Send the first nine
+controls to the last nine DTAL ages and keep the remaining order.
+Its largest share is $646/1903$.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{figures/dates.pdf}
+\caption{\textbf{Female lower share by end age.} The upper curve
+minimizes over common starts. The lower allows each pair a start in
+the same range, 720--744. Points are integer end ages. Lines guide
+the eye. All values describe the observed marginals.}\label{fig:dates}
+\end{figure}
+
+\topic{Checking the continuum}
+For a fixed permutation and real $a,b$, within each unit rectangle
+$[k,k+1)\times[j,j+1]$ the flags are constant and the margins
+$M-rD$ and $D$ are affine. We check all vertices, including the
+start limits from below with the old flags, and the actual boundary
+at 744. This proves the universal bounds between knots. The
+minimum share at a given window uses the same ordering throughout
+each cell by Proposition~\ref{prop:cap}. The order is independent
+of the clipping at $b$. The largest male lower share is approached
+from the left at $(728,914)$, with limit $572/1901$.
+
+A common start selected after inspecting the table still constrains
+every pair to use one age. Figure~\ref{fig:dates} shows the effect
+of dropping this constraint.
+
+\subpage{A change of verdict near day 891}\label{sec:reversal}
+Every end age in the stress region meets the late-count condition
+of Proposition~\ref{prop:cap}. With starts chosen inside pairs, at
+day 900 the least possible $60D$ is 2,037 for females and 1,436
+for males. The ratio minimizer generally uses a different $D$.
+
+\begin{table}[ht]\tab
+\caption{\textbf{Pair-specific starts in 720--744.} Entries except
+the share are in days summed over 60 slots. Subtract the single
+DTAL credit from $60D_*$ and add the single control debit to
+recover $60M_*$.}\label{tab:dates}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Sex & End & $60D_*$ & Credit & Debit & $60M_*$ & Share\\
+\midrule
+Female &890&1,942&990&13&965&49.69\%\\
+ &891&1,965&996&13&982&49.97\%\\
+ &892&1,988&1,002&13&999&50.25\%\\
+ &900&2,175&1,050&13&1,138&52.32\%\\
+ &914&2,538&1,134&13&1,417&55.83\%\\
+\midrule
+Male &890&1,549&1,522&57&84&5.42\%\\
+ &900&1,740&1,612&57&185&10.63\%\\
+ &914&2,021&1,738&57&340&16.82\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\topic{One explicit allocation}
+For females pair the first six controls with the six longest
+DTAL ages and start at $\max(720,X)$. Pair the seventh control
+with the earliest DTAL age and start at 744. Start all others at
+720. This plan minimizes the share throughout the end range.
+At 900, even the worst common start gives $1{,}219/2{,}097=58.13\%$.
+
+The female margin $60(2M_*-D_*)$ at 890, 891 and 892 is
+$-12,-1,10$. Between consecutive integer ends this function is
+linear and every slope in the range is at least 10. Thus a strict
+majority is guaranteed exactly for $b>891+1/11$ within the range.
+The distinction survives removal of landmark ties at 890. Start
+the first six pairs at $\max(720,X+1)$ instead. No member now has
+event age equal to its start, yet the share is $965/1940<1/2$.
+

@@ -1,0 +1,134 @@
+\subpage{Ordering every common window at once}\label{sec:nest}
+The compatibility test in Theorem~\ref{thm:graph} may fail.
+It is still possible to improve a given coupling for all common
+windows at once. Here improvement means a smaller or equal signed
+joint contribution. This is a mathematical comparison of allocations.
+
+\begin{theorem}[Two quantile rearrangements]\label{thm:nest}
+Given a coupling $\pi$ of any two Borel probability laws on the
+real line, form $P\pi$ in two steps.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Restrict $\pi$ to $y>x$. Recouple the two marginals of this
+part by opposite ranks. Retain only the resulting pairs with $y>x$.
+\item Combine \emph{all} other mass, including any step-one pairs
+that lost their positive sign. Recouple its marginals by equal ranks.
+\end{enumerate}
+Skip empty parts. Each recoupling preserves its mass. Then $P\pi$
+has the original marginals and, simultaneously for every common
+$a$ and every nondecreasing $g$ integrable under both marginals,
+\begin{equation}\label{eq:order}
+ \int c_{a,g}\,d(P\pi)\le\int c_{a,g}\,d\pi,\quad
+ c_{a,g}=\ind_{\{x>a,\,y>a\}}(g(y)-g(x)).
+\end{equation}
+Its positive part is oppositely ordered and its nonpositive part
+is similarly ordered. In particular one permutation suffices to
+improve a given equal-slot permutation for every common window.
+\end{theorem}
+
+\begin{proof}
+It suffices to check the signed layer
+$\gamma(A\times B)-\gamma(B\times A)$ on each part $\gamma$,
+where $A=(a,\infty)$ and $B\subseteq A$ is an upper set. Indeed
+take $B=A\cap\{g>t\}$ and integrate over $t$. Absolute integrability
+follows by bounding the integrated absolute difference by
+$|g(x)|+|g(y)|$. For each part use its own masses
+\[
+ p=\|\gamma\|,\quad u=\gamma_X(A),\quad v=\gamma_X(B),
+ \quad w=\gamma_Y(A),\quad z=\gamma_Y(B).
+\]
+For nonzero mass, quantile coupling uses the two normalized laws
+with ranks $U,U$ or $U,1-U$ for one uniform $U$, then restores
+the mass $p$. The simultaneous intersection formulas below are
+the Fr\'echet bounds \cite[Theorems 2.1 and 3.1]{pw}.
+
+\clearpage
+\topic{Why the sign change is allowed}
+On the original positive part the second rectangle has mass $v$.
+The first has at least $v$, and at least $u-(w-z)$, since
+$x\in A$ implies $y\in A$. Its signed layer is therefore at least
+$\pos{u+z-v-w}$. Opposite ranks give exactly
+\[
+ \pos{u+z-p}-\pos{v+w-p}\le \pos{u+z-v-w}.
+\]
+This calculation does not require the new pairs to keep their signs.
+
+On the pooled nonpositive part $y\le x$, the first rectangle
+always has mass $z$. The second has mass at most $\min(v,w)$.
+Equal ranks preserve $y\le x$ by stochastic order and attain this
+maximum. The retained positive pairs stay oppositely ordered.
+Adding the two improvements proves \eqref{eq:order}. Equal atom
+masses of $1/n$ can be matched without splitting any slot.
+Taking $g(t)=\min(t,b)$ on $t>a$ and constant below $a$
+gives every common window.
+\end{proof}
+
+\topic{When the operation changes nothing}
+An ordered result is fixed on reapplication. Conversely, a departure
+from either order gives strict improvement in at least one window.
+If positive support points satisfy $x<x'$ and $y<y'$, take
+$x<a<\min(x',y)$ and $\max(x',y)<t<y'$, with $B=(t,\infty)$.
+The two sets $(A\setminus B)\times B$ and
+$A^c\times(A\setminus B)$ both have positive mass on the original
+positive part. They give strictness against both terms of its lower
+bound. For unordered nonpositive points $x<x'$, $y'<y\le x$,
+use $y'<a<y$ and $x<t<x'$. Both differences of the events
+$\{X\in B\}$ and $\{Y\in A\}$ have positive mass, so the second
+intersection strictly increases. The offending mass persists to
+step two. Strictness holds over an interval of $t$, giving a strict
+window gain in the minimizing direction. Use support within each sign class. Absence of these inversions characterizes the two
+ordered quantile couplings, including ties \cite{pw}.
+
+This fixed-point criterion is not a test for a global minimum.
+With both lists $(0,1,2)$, the diagonal is fixed. The cycle
+$0\to2$, $1\to0$, $2\to1$ weakly improves it for
+every window, strictly for the window $(0,2)$.
+
+\subpage{An independent finite proof and scope}\label{sec:finite-order}
+For positive pairs with $x<x'$ and $y<y'$, exchange the two
+destinations. For $a<x$ the sum in \eqref{eq:order} is unchanged.
+For $a\ge x'$ both terms vanish. In the remaining range the
+old sum is $g(y')-g(x')\ge0$ and the new one zero or
+$g(y)-g(x')$, no larger. For nonpositive pairs with
+$y'<y\le x<x'$, the exchange matters only when $y'\le a<y$.
+The sum then changes from $g(y)-g(x)$ to $g(y)-g(x')$.
+
+To see termination without assuming that the sign classes stay
+fixed, replace distinct ages by increasing natural ranks. Use
+all observed ranks as a fixed list of cuts. At each cut add the
+control rank to each identity-score joint contribution. This
+yields a nonnegative integer. Sum over the cuts and pairs. Each
+exchange weakly reduces every summand aggregated at a cut, and
+strictly reduces the aggregate at $x$ in the first case or $y'$
+in the second. Thus the descent ends with both orders.
+The Lean proof \txt{Ordering.simultaneous} checks the finite
+statement, including the choice of a single permutation before
+the cutoff and integer-valued monotone score. Real scores on finite
+ranks follow by nonnegative combinations of upper-step differences.
+
+\topic{Relation to earlier transport results}
+For a fixed sign block the two rank couplings are classical.
+The extra step is to compare signed layers while letting mass
+change blocks and then sorting the enlarged nonpositive part.
+Nutz and Wang \cite[Theorem 2.2]{direction} constrain $Y\ge X$.
+For $(0,1),(2,3)$ the first step here produces $(0,3),(2,1)$.
+The latter pair would be inadmissible under their constraint.
+For strictly concave increasing costs of absolute distance,
+the noncrossing rule in \cite[Lemma 2.2]{delon} allows disjoint
+or nested intervals. Here positive intervals are nested, and the
+remaining pairs have the other order. These comparisons locate
+the specific conclusion without establishing priority.
+
+The construction takes $O(n\log n)$ time by sorting for an
+equal-slot sample. It gives an ordered search space for every
+nonnegative weighted sum of the common-window scores. It does
+not minimize all such sums simultaneously.
+
+\topic{Improvement is not monotonicity of the map}
+For the equally weighted pairs
+$\pi=\{(0,0),(1,2),(2,1)\}$ and
+$\rho=\{(0,1),(1,2),(2,0)\}$, $\pi$ costs no more than $\rho$
+at every common window. Yet $P\pi=\pi$ and
+$P\rho=\{(0,2),(1,0),(2,1)\}$. At $(0,2)$ the sums change
+from $0,1$ to $0,-1$. Thus $P$ improves each input and is
+idempotent, but need not preserve a comparison between inputs.

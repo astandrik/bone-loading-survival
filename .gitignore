@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.olean
+*.log
+*.aux
+*.out
+.DS_Store
+/paper.pdf
+/figures/*.svg

@@ -1,0 +1,5 @@
+sex,scope,lower,excess,maximum_zero_matching,deficiency,loaded_slots,control_slots,loaded,neighbors
+F,grid,880100,11250,58,2,1 2,,693 722,
+F,single,34015,446,58,2,1 2,,693 722,
+M,grid,218325,9400,59,1,1 2 3 4,10 11 12,654 666 709 719,754 754 759
+M,single,8081,376,59,1,1 2 3 4,10 11 12,654 666 709 719,754 754 759

@@ -1,0 +1,40 @@
+\subpage{A negative lower share in males}\label{sec:negative}
+For the male fixed-duration comparison, minimizing the joint term
+alone gives a negative value. The ratio argument for $0\le r\le1$
+therefore does not apply. With the same clipped coordinates and
+$w=170$, $h=24$, the sharp lower share for \emph{all three}
+start models is
+\[
+ \inf M/D=-169/1141=-14.81\%\quad\text{to two decimals}.
+\]
+For a pair let $m_s$ and $d_s$ denote its joint contribution
+and its gap. Use the prices
+\[
+\begin{aligned}
+ P(y)&=\begin{cases}
+ 1141\cdot46&y=0,\\
+ \min\{1310\min(y,170),\,1141\cdot170+169\pos{y-24}\}&y>0,
+ \end{cases}\\
+ Q(x)&=\begin{cases}
+ 1141\cdot170&x\le24,\\
+ \max\{1310x,\,169x+1141\cdot46\}&x>24 .
+ \end{cases}
+\end{aligned}
+\]
+We claim $1141m_s+169d_s\ge P(y)-Q(x)$ for every real shift
+from 0 to 24. When both enter, $d_s\ge\min(y,170)-x$
+and $Q(x)\ge1310x$. When only the DTAL age enters and $y>24$,
+$d_s\ge y-24$ and $Q(x)=1141\cdot170$. When $x>24$ and
+$y\le s$, use $P(y)\le1141\cdot46$ and $d_s\ge-x$.
+For the remaining nonjoint cases both ages are at most 24.
+The right side is at most $1141(46-170)$, well below $-169\cdot24$.
+
+On the data each price list sums to 10,560,721. The claimed
+ratio follows as a lower bound since every denominator is positive.
+For equality, pair controls 1--9 with DTAL ranks 28--36, controls
+10--13 with 1--4 and controls 47--60 with 14--27. Match each
+block and the remaining ages in increasing order. Use start 744
+for controls 1--9 and 47--60, and 720 for the others. This gives
+$60M=-169$ and $60D=1141$. The plan in Table~\ref{tab:width}
+for the joint minimum has the same numerator but a different
+denominator.

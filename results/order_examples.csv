@@ -1,0 +1,7 @@
+sex,initial,edges,after_edges,initial_M,after_M,gain
+F,same_rank,59,59,2063/60,404/15,149/20
+F,opposite_rank,59,59,404/15,404/15,0
+F,product,2622,165,12031/450,43201/1800,547/200
+M,same_rank,59,58,77/3,463/30,307/30
+M,opposite_rank,58,58,92/5,463/30,89/30
+M,product,2385,144,21373/1200,39247/3600,3109/450

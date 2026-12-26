@@ -1,0 +1,81 @@
+\subpage{Proof of the information cutoffs}\label{sec:lateproof}
+The ages in this appendix are relative to 720 unless a calendar day
+is stated. In descending control order, the split from
+Theorem~\ref{thm:duration} uses these values from \eqref{eq:levels}.
+\begin{center}\tab
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Sex & Shifts & $U$ & $B_0$ & $k$ & $B_*$ & $\tau$ & $E_*$\\
+\midrule
+Female & Whole days &965&301&3&347&11&1,007\\
+ & Real &965&303&3&348&11&1,007\\
+ & Two dates &965&288&3&334&12&1,007\\
+Male & All three &84&253&0&253&0&1,473\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For females the first four fees are $2,9,11,12$. The first four
+$K_j$ are $(24,24,20,11)$ for whole days, $(24,24,19,11)$
+for real starts, and $(24,24,20,12)$ for the two-date rule.
+For males every $K_j$ with $j\ge1$ is zero.
+
+\topic{Joint term alone}
+Keep the prices just constructed from the observed ages.
+Each treated price $v(y)$ is constant at $w$ once
+$y\ge w+\tau$ (for $\tau=0$, also at $y=w$).
+Thus all original lower bounds persist when ages above the
+first cutoff vary. The altered slots are either the early controls'
+partners or inactive fees. There is no active fee at or above the
+first cutoff. For the early controls keep shift $h$ so the joint
+term vanishes. For inactive fees use zero shift. Every affected
+joint term stays fixed. This proves equality for all completions,
+using limits when needed.
+
+At the one-day earlier cutoff for females the change $901\to902$
+replaces fee 11 by 12 and lowers the optimal saving by exactly one.
+For males $891\to889$ replaces fee 1 by a full height. The
+baseline $U$ falls by one, and $B_0$ stays at 253 because all
+control levels were already covered. No positive increment appears.
+These completions are also admissible at any earlier cutoff.
+
+\clearpage
+\topic{The whole margin profile}
+For $0<r<1$ we certify both extrema with a common sequence.
+At $r=1$ only the largest single credit matters.
+The second cutoffs exceed or equal $w+\tau$ in relative units.
+The largest required shift $\sigma(x)$ among the early controls
+is 23 in females and 8 in males for whole or real starts, and 24
+for both sexes when restricted to two dates. All affected partners
+of early controls now reach $w+\sigma(x)$, so they give the full
+single credit $w$ at shift $\sigma(x)$. The unused fees take zero
+shift and continue to contribute only their joint terms. The
+upper prices for $E$ remain valid since none of these partners
+can become a zero. The same allocation therefore approaches or
+attains both extrema simultaneously for every completion.
+
+At one day earlier, cap all the late DTAL ages at that earlier
+cutoff. The joint minimum is unchanged by the first row of
+Table~\ref{tab:late}. Each early control requiring the maximum
+shift now loses at least one day against its single-credit price,
+whatever its partner. Indeed, a positive DTAL partner cannot
+supply the full $w$ after this shift. A zero partner gives at most
+zero against a price of $w-\eta\ge1$. There is one such early
+control per sex on the whole and real models. On the two-date
+model there are two in females and one in males. The previous
+plan realizes these losses, so the minimum of $n(M-rD)$ increases
+by $r$ times the indicated count, for any $0<r\le1$.
+Earlier cutoffs permit the same completion.
+
+\topic{Controls and an independent computational check}
+Capping every control at day 913 raises the summed female joint
+infima to 632, 631 and 645 for whole, real and endpoint starts.
+The male sum rises to $-161$ in all three. Only the full cap of 914
+guarantees exact control-side preservation of the joint minimum.
+
+The independent verifier computes two extreme DTAL completions
+by placing each unknown event at its lower or upper limit.
+For a fixed assignment and shifts, $M$ and $E$ each increase
+weakly with these event ages, since all exceed the last start.
+It minimizes $M$ on the upper table minus $E$ on the lower table,
+using the same pairing and shifts. Equality with the separate
+opposite bounds certifies a common limiting plan throughout.

@@ -1,0 +1,235 @@
+\page{A movable landmark inside each pair}\label{sec:routes}
+Fix $\ell\le u<b$, put $H=b-\ell$, $h=u-\ell$, and write
+$x=W_{\ell,b}(X)$, $y=W_{\ell,b}(Y)$. For an allowed shift
+$s=A-\ell\in[0,h]$, the pair contributes
+\[
+ C_r(x,y;s)=(\ind_{\{x>s,y>s\}}-r)
+                 \{\pos{y-s}-\pos{x-s}\}.
+\]
+We seek $L_r=\inf\E C_r$. For $0<\epsilon\le D\le H$ uniformly,
+$L_r>0$ if and only if $\inf M/D>r$. Apply the two bounds to
+$M-rD=D(M/D-r)$ in the direction where the margin is positive.
+This tests a uniform separation. If $L_r=0$, pointwise strict
+positivity is possible without attainment.
+
+\begin{theorem}[Three routes]\label{thm:routes}
+For $0\le r\le1$, the least cost of one pair is the minimum over
+the permitted rows of Table~\ref{tab:routes} of the sum of their two
+costs. A minimizing date independent of $r$ is
+\[
+ s^*=\begin{cases}
+ h&y=0,\\
+ x&y>0,\ x\le h,\ x<y,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{table}[ht]\tab
+\caption{Additive costs for a single pair. A route is available only
+if both eligibility conditions hold.}\label{tab:routes}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+Route & Control & Its cost & DTAL & Its cost\\
+\midrule
+0 & any & $-(1-r)x$ & $y>0$ & $(1-r)y$\\
+1 & $x\le h$ & $rx$ & $y>0$ & $-ry$\\
+2 & any & $r\pos{x-h}$ & $y=0$ & $0$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\begin{proof}
+If $y=0$, only $r\pos{x-s}$ remains, minimized at $h$.
+When $0<y\le x$, joint entry at zero gives the nonpositive
+$(1-r)(y-x)$. Losing joint entry cannot make it smaller.
+If $x<y$ and $x>h$, both enter at every allowed date. Otherwise
+the joint term would be nonnegative and the most negative available
+single-entry cost is $-r(y-x)$ at $s=x$. This also covers $x=0$.
+At $x=y$ the cost vanishes. These are exactly the listed minima.
+\end{proof}
+
+\noindent Strict entry matters. A control with event age exactly $A$
+does not enter. In Section~\ref{sec:results} we also exhibit a reversal
+that uses no such equality.
+
+\subpage{Interval observations and a certificate}\label{sec:interval}
+Suppose each arm has $n$ equally weighted records. Record $i$ can
+take a value in a nonempty finite set $I_i$ of clipped ages. Similarly
+$j$ can take a value in $J_j$. Each record must take one value, with
+no constraint between records. Denote the minimum control cost in
+route $k$ over eligible $x\in I_i$ by $a_{ik}$ and the analogous DTAL
+cost by $b_{kj}$. Use $+\infty$ when a route is unavailable.
+
+\begin{theorem}[Whole records]\label{thm:network}
+The sharp lower sum $nL_r$ is the least cost of sending one unit from
+each control through the three labels in Table~\ref{tab:routes}, with
+one unit arriving at each DTAL record. Arc costs are $a_{ik}$ and
+$b_{kj}$. A certificate consists of a feasible integral assignment
+and three prices $v_k$ with
+\begin{equation}\label{eq:dual}
+ \sum_i\min_k(a_{ik}-v_k)+\sum_j\min_k(b_{kj}+v_k)
+       =\text{cost of the assignment}.
+\end{equation}
+One price may be set to zero. The certificate exists.
+\end{theorem}
+\begin{proof}
+Every feasible configuration induces a flow, splitting the pairing
+mass if necessary. Choosing a cheapest label on each pair can only
+lower its cost. Minimizing the endpoints along each arc can lower it
+further. Conversely, integral supplies and demands in a network
+admit an integral optimum \cite{flow}. Match incoming and outgoing
+units at each label in any order. Each record uses only one arc,
+so its minimizing age is consistent. Theorem~\ref{thm:routes} gives
+an actual date for each resulting pair with cost at most the chosen
+route sum. This proves equality. Pricing conservation at the three
+labels leaves independent unit choices on the two sides. Linear
+programming duality gives \eqref{eq:dual}. Adding a constant to all
+three prices leaves it unchanged.
+\end{proof}
+
+For integral dates in an interval each arc uses an endpoint of its
+eligible portion. If a continuous interval approaches a strict
+boundary without including it, replace the corresponding minimum by
+an infimum. With independent sets and an integral plan the same value
+is approached, but it need not be attained.
+
+\topic{A closed set can still have a strict limit}
+For $h=0$, $H=3$, $r=1/2$, take $x=(0,1,1,1)$ and
+$y=(z,3,3,3)$ with $0\le z\le1$. For $z>0$ one has
+$4D=6+z$ and $4\low=3+z$. At zero they become 6 and 4.
+Every completion has a strict majority for every pairing,
+yet $\inf M/D=1/2$.
+
+\subpage{Why three, and why equal weights?}\label{sec:rank}
+\begin{proposition}[Number of labels]\label{prop:rank}
+On the real age domain $[0,H]$, for every $r\in[0,1]$ and
+$H>h$, three additive labels can be necessary, even for known
+ages. In particular the general model
+cannot be reduced to two labels of the form
+$\min_k\{a_k(x)+b_k(y)\}$.
+\end{proposition}
+\begin{proof}
+Take $x=(0,t,H)$ with $h<t<H$ and $y=(0,v,H)$ with $0<v<H$.
+Subtract the additive baseline $(1-r)(y-x)$ from each pair.
+An assignment then pays $x-r\min(x,h)$ on the zero DTAL column
+and earns $y$ for matching the zero control row to a positive column.
+There is no other adjustment. Assigning zero to zero costs zero.
+The unique minimum pairs control zero with $H$, $t$ with zero,
+and $H$ with $v$. Its adjustment is $t-rh-H<0$.
+
+If only two labels sufficed, two edges of this optimal assignment
+could use the same minimizing label. Exchanging the two destination
+columns would leave the sum at that label unchanged and could only
+reduce the minimum cost. This contradicts uniqueness. The argument
+is the usual unique-assignment lower bound for min-plus
+factorization \cite[Theorem 1.4]{tropical}.
+\end{proof}
+
+On an integer grid this example needs room for $h<t<H$.
+For $H=h+1$ and $r=0$ two labels suffice. The edge cost is
+$\min\{0,f(y)-x\}$ with $f(0)=H$ and $f(y)=y$ otherwise.
+
+\topic{When a single unknown age cannot be split}
+With unequal sample sizes the marginals can still be represented
+on a finer common grid if the ages are known. Doing so for uncertain
+ages can allow different copies of the same record to take different
+values \cite{sirt}. For example set $h=0$, $H=10$, $r=1/2$. Give
+equal control mass to 0 and 10. One DTAL record of mass one may take
+any integer value from 0 to 10. The minimum with a single value is
+$-5/2$, attained by any positive choice. Splitting its mass equally
+between 10 opposite zero and 1 opposite 10 instead gives $-19/4$.
+The latter value is infeasible for a whole record.
+
+\topic{What is formalized}
+The Lean module checks the integer form of Theorem~\ref{thm:routes}
+for all nonnegative coefficient pairs, the row-price inequality,
+its sum over a list, and a denominator bound. The network
+integrality argument, statistical claims and empirical data are
+outside this formalization. Further modules check the budget bounds at 720 and 730 on replicated
+integer lists and the three primary allocations in
+Section~\ref{sec:direct}. The data import and the passage to real
+starts are verified separately.
+
+\subpage{An ordered formula without an assignment solver}\label{sec:sort}
+Let $x_1\le\cdots\le x_n$ and $y_1\le\cdots\le y_n$ be the fixed
+clipped ages. Put $d=\#\{j:y_j=0\}$, $m=\#\{i:x_i\le h\}$,
+$K_r(x)=x-r\min(x,h)$ and $D_0=n^{-1}\sum_i(y_i-x_i)$.
+
+\begin{theorem}[One ordered split]\label{thm:split}
+For the pair-specific model with known ages,
+\begin{align}
+ nL_r={}&(1-r)nD_0+\sum_{i=1}^{d} K_r(x_i)
+             +\sum_{j=1}^{\min(m,n-d)}\min(0,\delta_j),\label{eq:sort}\\
+ \delta_j={}& r x_j+K_r(x_{j+d})-y_{n+1-j}.\nonumber
+\end{align}
+The number $z$ of strictly negative increments can be chosen
+nondecreasing in $r$. A minimizing plan pairs the first $z$ controls
+to the largest $z$ DTAL ages in reverse order, the next $d$ controls
+to the zero DTAL ages, and the remaining controls to the remaining
+positive DTAL ages.
+\end{theorem}
+\begin{proof}
+Subtract $(1-r)(y-x)$, leaving zero on route 0, $x-y$ on route 1
+and $K_r(x)$ on route 2. Fix the number $z$ sent through route 1.
+The largest $z$ DTAL ages may be used. The smallest $z$ controls
+may also be used. Indeed, if a smaller eligible control $x$ was
+on route 2 and a larger $x'$ on route 1, the exchange does not
+increase cost, since $K_r(x')-K_r(x)\le x'-x$. Exchanging with
+route 0 is even simpler. Among the remaining controls the smallest
+$d$ minimize the charge for route 2, since $K_r$ is nondecreasing.
+This gives cost above the baseline
+\[
+ \sum_{i=1}^z (x_i-y_{n+1-i})+\sum_{i=z+1}^{z+d}K_r(x_i).
+\]
+Its successive differences are $\delta_j$ because $x_j\le h$.
+These are nondecreasing in $j$. For each fixed $j$ the slope in
+$r$ is $x_j-\min(x_{j+d},h)\le0$. Taking the negative increments
+proves both assertions.
+\end{proof}
+
+\noindent For fixed $r$, sorting costs $O(n\log n)$ time and the scan
+is linear. Neither positivity nor knowledge of the realized overlap
+is required.
+
+\input{profile}
+\subpage{When one plan suffices}\label{sec:cap}
+\begin{proposition}[Enough late outcomes]\label{prop:cap}
+If at least $m$ DTAL ages reach $b$, then $m+d\le n$ and $z=m$
+is optimal for all $0\le r\le1$, allowing zero increments.
+Set
+\[
+ D_* =D_0+dh/n,\qquad
+ M_* =D_*-\frac1n\sum_{i=1}^{m}(H-x_i)
+              +\frac1n\sum_{i=m+1}^{m+d}(x_i-h).
+\]
+A single plan attains both values and $L_r=M_*-rD_*$.
+If every feasible $D$ is positive and $0\le M_*\le D_*$, the
+minimum of $M/D$ is exactly $M_*/D_*$.
+\end{proposition}
+\begin{proof}
+For $j\le m$, $y_{n+1-j}=H$ and
+$r x_j+K_r(x_{j+d})\le x_{j+d}\le H$.
+Use the stated plan in Theorem~\ref{thm:split}. The first $m$ pairs
+take shift $x_i$, the next $d$ take $h$ and the remaining pairs
+use zero. Substitution gives the two values. Set $r=M_*/D_*$.
+The minimum of $M-rD$ is zero, giving the ratio assertion.
+\end{proof}
+
+\topic{A simple denominator check}
+For every pair and every admissible shift,
+$\pos{y-s}-\pos{x-s}\ge y-\max(h,x)$.
+In fact the worst loss relative to zero shift is
+$\pos{\min(y,h)-\min(x,h)}$. Its mean is maximized by oppositely
+sorted clipped ages. To see this, at every level between 0 and $h$
+place as much of the upper tail of $y$ as possible opposite the
+lower tail of $x$. Opposite sorting does this at all levels at once.
+The resulting $D$ lower bounds are positive throughout our rectangle.
+
+\topic{Dependence on the end age}
+For $r=0$ one can instead choose $z$ by comparing the \emph{uncapped}
+positive parts at ranks $j+d$ and $n+1-j$ in \eqref{eq:sort}.
+Clipping can create ties but cannot reverse a comparison, so this
+plan minimizes $M$ for all $b>u$. The same statement can fail at
+$r=1/2$. With lower age zero, $h=2$, controls $(1,5)$ and DTAL
+ages $(0,3)$, at $b=3$ the two permutation costs summed over the
+pairs are $0,-1/2$. At $b=5$ they are $-1,1/2$ in the same order.

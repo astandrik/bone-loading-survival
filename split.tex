@@ -1,0 +1,227 @@
+\page{Fixed duration and timing exceptions}\label{sec:length-math}
+Write $s=A-\ell$, $h=u-\ell$ with $0\le h\le w$ and $w>0$.
+Both ages are relative to $\ell$ and clipped to $[0,w+h]$.
+Use sorted $x_i,y_i$. Set $m=\#(x_i\le h)$, $d=\#(y_i=0)$,
+$T(t)=\pos{t-w}$ and $E=D-M$. Dates can be real, whole days
+(all inputs integral), or only the two shifts $0,h$.
+
+\topic{From event ages to three lists}\label{sec:merge}
+Assume $m+d\le n$. Set aside the first $m+d$ controls and
+the first $d$ and last $m$ DTAL ages. With sums over those
+\emph{remaining} in the two arms, put
+\[
+ U=\sum\min(y,w)-\sum\min(x,w),\qquad
+ E_*=mw-\sum_{i=m+1}^{m+d}(x_i-h).
+\]
+The remaining controls supply levels $t_i=T(x_i)$ sorted in
+decreasing order. The remaining DTAL ages give two lists.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For $0<y\le w$ use a height $a=J(y)$, and sort heights
+in decreasing order. Use $J(y)=\min(h,y)$ for real shifts,
+$\min(h,y-1)$ for whole days, and $h\ind_{\{y>h\}}$ for the
+two endpoint shifts.
+\item For $y>w$ use a fee $b=y-w$. Sort the $R$ fees in
+increasing order, $b_1\le\cdots\le b_R$.
+\end{itemize}
+
+Let $N(z)=\#\{i:t_i>z\}$ and $V(z)=\#\{i:a_i>z\}$. Define
+\begin{equation}\label{eq:levels}
+ K_j=|\{0\le z<h:N(z)-V(z)\ge j\}|,\qquad
+ B_0=\int_0^h\min(N(z),V(z))\,dz .
+\end{equation}
+Here $|\cdot|$ denotes length, including for $j=0$ and $R+1$.
+In particular $K_{R+1}$ need not vanish. Define
+\[
+ k=\#\{1\le j\le R:K_j>b_j\},\qquad
+ B_*=B_0+\sum_{j=1}^R\pos{K_j-b_j}.
+\]
+All definitions include empty lists. No choice of a pairing
+enters these calculations.
+
+\subpage{A single split for fixed duration}\label{sec:split-time}
+\begin{theorem}[Fixed duration]\label{thm:duration}
+Suppose at least $m$ DTAL ages reach $w+h$. Then
+\begin{equation}\label{eq:merge}
+ n\inf(M-rD)=(1-r)(U-B_*)-rE_*,\qquad 0\le r\le1 .
+\end{equation}
+One sequence of plans approaches both $nM=U-B_*$ and $nE=E_*$.
+For the finite shift sets a single plan attains both. Pair the
+first $m$ controls to the largest $m$ DTAL ages and the next $d$
+to the zeros, all at shift $h$. In decreasing order of the remaining
+$t_i$, assign the first $k$ fees, then all heights, then the other
+fees, each in the specified order.
+\end{theorem}
+
+\begin{proof}
+We first justify setting aside the two blocks. By linearity use
+permutations at the infima of the individual edge costs. Suppose
+an early $x\le h$ has a partner $y<w+h$. A cap age is assigned
+to some $x'>h$. Exchange their partners and use $h$ on the early
+control, giving single credit $w$.
+If $y=0$ use $h$ also on $(x',0)$. The new total single credit
+is at least zero, while the old one was nonpositive. The new
+joint total is zero and the old one nonnegative.
+
+For $y>0$ use zero shift on $(x',y)$. The old joint terms
+were at least $\min(y,w)-w$ and $w-\min(x',w)$, respectively.
+For the first bound, when both enter, the DTAL duration is at
+least $\min(y,w)-s$ and the control duration at most $w-s$.
+Their two lower bounds sum to the new joint total. The old single
+credit was at most $w$. Repeat until every early control has a
+cap partner.
+
+The zeros take the smallest remaining controls. Their best single
+credits are $-(x-h)$. For each $y>0$ the least joint term among
+controls $x>h$ is nonincreasing in $x$. Here a shift losing $y$
+can be replaced by zero since then $y\le h<x$. This gives a
+nonpositive joint term and zero single credit. Thus the two
+objectives favor the same allocation to zeros.
+
+\clearpage
+\topic{Solving the residual assignment}
+When both enter, the difference of durations is
+\[
+ \min(y,w)-\min(x,w)+\min(s,T(y))-\min(s,T(x)).
+\]
+Optimizing over shifts that keep $s<y$ saves $\min(t_i,a_j)$
+in supremum on a height and $\pos{t_i-b_j}$ on a fee.
+For a height use the largest eligible shift or approach its
+supremum. For real shifts the saving fails to be attained
+exactly when $0<y\le h$ and $t_i\ge y$. For a fee use $h$ if
+$t_i>b_j$, zero otherwise.
+
+For each fee use the better of zero and $t_i-b_j$. Call a fee
+active when using the latter expression. For exactly $q$ active
+fees we may use the $q$ smallest fees, since their contributions
+are linear in the matched levels. Equivalently, give the active
+columns height $h$, the inactive ones height zero, and subtract
+$\sum_{j=1}^q b_j$. This is an exact maximization over binary
+choices even when a forced active term would be negative.
+
+Decreasing height matched to decreasing level now maximizes the
+sum of minima by rearrangement \cite[Theorem 2.1]{pw}. See also
+Day \cite[Theorem 3.1]{day} for the discrete inequality. At fixed
+$q$, $2\min(t,a)=t+a-|t-a|$ also reduces this step to the standard
+one-dimensional absolute-distance problem \cite[Theorems 2.9--2.10]{bob}. At each
+level $z$ it pairs exactly $\min(N(z),V(z)+q)$ observations
+above $z$, the maximum possible. The best total at count $q$ is
+\[
+ F(q)=\int_0^h\min(N(z),V(z)+q)\,dz-\sum_{j=1}^q b_j .
+\]
+The increment $F(j)-F(j-1)$ equals $K_j-b_j$. These increments
+are nonincreasing, so the chosen $k$ attains $B_*$. If dropping a strictly losing active fee or activating an
+inactive fee improved this plan, it would contradict the maximum
+over all counts.
+This proves the assignment and \eqref{eq:merge}.
+\end{proof}
+
+To compute all $K_j$, scan the sorted levels and heights.
+For each intervening interval add its length to a bin for
+$N-V$ and accumulate from the largest bin downward. This takes
+$O(n)$ work after sorting and $O(n)$ memory. A two-list dynamic
+program in the supplement checks the independent merge formulation.
+
+If $D$ is uniformly positive and $r=(U-B_*)/(U-B_*+E_*)$ lies in
+$[0,1]$, substituting this $r$ gives the sharp lower share.
+
+\subpage{A certificate with fewer observations at the cap}\label{sec:relax}
+We give a second proof via prices. It works under a weaker
+sufficient condition. Write $x_0^*=x_{m+d}$ if $d>0$ and
+$x_0^*=h$ otherwise. Put $c=\min(x_0^*,w)$,
+$\eta=x_0^*-h$ and $t_0=T(x_0^*)$. Use $b_0=0$, $b_{R+1}=h$ and
+\[
+ G_0=\{0\le z<h:N(z)-V(z)>k\}\cup[0,t_0),
+ \qquad \tau=\max\{|G_0|,b_k\}.
+\]
+Let $\sigma(x)$ be the earliest legal shift at least $x\le h$.
+It equals $x$ except for the two-date option, where positive
+$x$ requires shift $h$.
+
+\begin{criterion}[A weaker reserve]
+Keep $m+d\le n$. Equation~\eqref{eq:merge} and simultaneous
+optimality still hold with a changed first block if
+\begin{equation}\label{eq:reserve}
+ y_{n-m+i}\ge w+\max\{\tau,\sigma(x_i)\}\quad(1\le i\le m).
+\end{equation}
+Match the early controls in increasing order to these last $m$
+DTAL ages, replacing $h$ by $\sigma(x_i)$ on those pairs only.
+\end{criterion}
+
+\begin{proof}
+Choose a set $G\subseteq[0,h)$ of length $\tau$ satisfying
+\[
+ \{N-V>k\}\cup[0,t_0)\ \subseteq\ G\ \subseteq\ \{N-V\ge k\}.
+\]
+Indeed on $[0,t_0)$ all remaining levels are strictly higher,
+so $N-V\ge R$ there. Hence $G_0\subseteq\{N-V\ge k\}$.
+For $k>0$, $b_k<K_k$ by the increment test, and for $k=0$
+we have $b_0=0$. Fill any remaining length on the equality set.
+Also $\tau\le b_{k+1}$. For $k<R$, $[0,t_0)$ is already in
+$\{N-V>k\}$ and $K_{k+1}\le b_{k+1}$. For $k=R$ use $\tau\le h$.
+
+Put $Q(t)=|G\cap[0,t)|$ and $P(t)=t-Q(t)$ on $[0,h]$.
+Splitting the interval of length $\min(t,a)$ between $G$ and
+its complement gives $\min(t,a)\le P(t)+Q(a)$. Since
+$Q(t)\le\tau$, we also have $\pos{t-b}\le P(t)+\pos{\tau-b}$.
+
+The union in $G_0$ matters. Take whole days, $w=h=2$,
+$x=(0,3,4)$ and $y=(0,2,3)$. Here $k=R=0$. The two sets in
+the union are $[1,2)$ and $[0,1)$, so $\tau=2$.
+Replacing the length of the union by the larger individual length
+would wrongly admit this case and predict $n\low=-1$.
+The ordered pairs with shifts $0,1,2$ give $-2$.
+
+\clearpage
+\topic{Extending the prices to every edge}
+Write $l(x)=\min(x,w)$. For the joint contribution use the
+lower bound $v(y)-u(x)$, where
+\[
+\begin{aligned}
+ u(x)&=\begin{cases}
+ w&x\le h,\\
+ \max(c,l(x))+P(T(x))&x>h,
+ \end{cases}\\
+ v(y)&=\begin{cases}
+ c&y=0,\\
+ y-Q(J(y))&0<y\le w,\\
+ w-\pos{\tau-T(y)}&y>w.
+ \end{cases}
+\end{aligned}
+\]
+For early controls use $v(y)\le l(y)$ for positive $y$ and
+the early-control bound in Theorem~\ref{thm:duration}. For
+$y=0$ use $u(x)\ge c$. For the other pairs the two savings
+inequalities apply. For single credit the upper price is
+\[
+ e(x)-\eta\ind_{\{y=0\}},\qquad e(x)=
+ \begin{cases} w & x\le h,\\
+ \pos{\eta-(x-h)}& x>h .
+ \end{cases}
+\]
+If $y=0$ and $x>h$, single credit is at most $-(x-h)$.
+If $y=0$ and $x\le h$, use $\eta\le w$. With positive $y$,
+a late control cannot yield positive single credit.
+
+The matches in \eqref{eq:reserve} have $v(y)=w$ and give single
+credit $w$. On the next $d$ controls $P(T(x))=0$ by construction
+and $l(x)\le c$, giving equality with the zero partners. On all
+remaining controls $l(x)\ge c$. The residual upper price for the
+saving sums to
+\begin{align*}
+ &\int_{[0,h)\setminus G}N(z)\,dz+\int_G V(z)\,dz
+             +\sum_{j=1}^R\pos{\tau-b_j}\\
+ &\hspace{1em}=\int_0^h\min(N(z),V(z)+k)\,dz-\sum_{j=1}^k b_j
+ =F(k).
+\end{align*}
+This follows from $b_k\le\tau\le b_{k+1}$ and the choice of $G$.
+Both total prices therefore agree with the plans in the theorem.
+\end{proof}
+
+A reserve condition matters. For $w=3,h=2$, $x=(0,2)$,
+$y=(1,5)$, the two permutations give best $(nM,nE)$ pairs
+$(0,4)$ and $(-1,3)$. No mixture attains $(-1,4)$ even though
+$D$ stays positive. Also, for $w=1,h=2$, $x=(0,3)$,
+$y=(2,3)$ and only endpoint shifts, the putative fee saving on
+$(3,2)$ would be one. Neither shift gives a negative joint
+term. The restriction $h\le w$ cannot simply be dropped.

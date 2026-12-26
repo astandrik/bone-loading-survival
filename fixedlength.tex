@@ -1,0 +1,98 @@
+\input{split}
+\input{lateproof}
+\subpage{Certifying a critical fraction}\label{sec:priced}
+For an individual pair let $c_{ij}(a)$ be the contribution to
+$C$ at start $a$. A lower certificate consists of numbers
+$u_i,v_j$ and $\lambda>0$ satisfying
+\begin{equation}\label{eq:exception}
+ u_i+v_j\le c_{ij}(a)+\lambda\ind_{\{a\ne a_0\}}
+ \qquad\text{for every }i,j,a.
+\end{equation}
+Then $60C\ge T-\lambda z$ with $T=\sum_i u_i+\sum_j v_j$.
+For the integer reference $a_0$, integer ages and width used
+here, check actual integer starts and their left limits. A limit
+at $a_0$ from below pays the penalty. For a noninteger reference
+also check the point $a_0$, where the penalty vanishes. This is a
+finite reduction of constrained transport \cite{zaev}.
+
+\topic{Sharpness by mixing two plans}
+A pair of assignments meeting this line, one with positive margin
+and one with nonpositive margin, gives an exact threshold $T/\lambda$
+in slots. Mix the assignments to get zero. At 730 the following
+certificates were found and checked. Each pair in the last columns
+gives departures and the summed margin.
+\begin{center}\tab
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Assertion & $T$ & $\lambda$ & Plan 1 & Plan 2\\
+\midrule
+Female majority &173&14&$(2,145)$&$(17,-65)$\\
+Male positivity &170&10&$(11,60)$&$(33,-160)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Use ordinary assignment at the lesser of the reference cost and
+the best shifted cost plus a penalty. This is a two-objective
+search \cite{aneja,berger}. Starting with two optimal plans
+at opposite extremes, take the penalty making the two current plans
+tie. If a cheaper plan appears, replace the bracketing plan of the
+same sign. The new count lies strictly between the two current
+counts by optimality at the earlier supporting penalties. There are
+finitely many counts.
+
+The exported potentials and witnesses allow direct verification
+without this search. Both plans use attained integer dates for
+every reference. In addition, separate whole-slot witnesses meet
+the ceiling of the fractional threshold at all 50 combinations
+of sex and reference. This last equality is a property of these
+tables. Integer attainment is not implied by taking a ceiling.
+
+\subpage{A certificate small enough to check by hand}\label{sec:small}
+At $a_0=\ell$ take $C=2M-D$. Use the clipped ages of
+Theorem~\ref{thm:duration}. Write $t(x)=\min(x,w)$. For
+$0\le2v\le w$ and $\lambda\ge h$, set
+\[
+ \begin{aligned}
+ P(y)&=\begin{cases}2v&y=0,\\t(y)&y>0,\end{cases}\\
+ Q(x)&=\begin{cases}
+ 2w&x=0,\\
+ \max\{t(x),\,2v-t(x),\,(2w-\lambda)\ind_{\{x\le h\}}\}&x>0.
+ \end{cases}
+ \end{aligned}
+\]
+Then $-Q(x),P(y)$ satisfy \eqref{eq:exception}.
+At zero shift this follows by checking which members enter.
+For $s>0$, $x\le h$ gives $P-Q-\lambda\le-w$.
+If $x>h$ and $y=0$, the control duration loses at most $h$.
+If $0<y\le s$, the cost is nonnegative and $P(y)\le h$.
+Otherwise both enter, and the DTAL duration loses at most $h$
+while the control duration cannot increase.
+
+\begin{proposition}[First two departures]\label{prop:two}
+In the female table at reference 720 the least $60(2M-D)$
+under a budget of at most $z$ slots is
+$\max(572-317z,528-273z)$ for $0\le z\le2$.
+\end{proposition}
+\begin{proof}
+Take $(v,\lambda)=(15,317)$ and $(37,273)$. The two sums of
+$P$ less $Q$ are 572 and 528. To attain the bounds, pair the four
+earliest controls and any departing controls with the longest
+DTAL ages. Pair the remaining ages in ascending order. Departures
+use day 744. The three choices give
+\begin{center}\tab
+\begin{tabular}{lrrr}
+\toprule
+Control ages departing & $60M$ & $60D$ & $60(2M-D)$\\
+\midrule
+None &1,245&1,918&572\\
+743 &1,098&1,941&255\\
+727 and 743 &965&1,948&$-18$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Mixing consecutive rows attains the two segments.
+\end{proof}
+Thus the first failure is at $z=528/273$, a mass of $44/1365$.
+Lean checks necessity for integer starts with any equal replication
+of the 60 slots. The real-date proof above is separate.

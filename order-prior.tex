@@ -1,0 +1,42 @@
+\subpage{Which order is being improved?}\label{sec:known-order}
+For a coupling $\pi$ put
+\[
+ S_\pi(a,t)=P_\pi(X>a,Y>t),\qquad
+ \Delta_\pi(a,t)=S_\pi(a,t)-S_\pi(t,a).
+\]
+For two couplings $\pi,\rho$ of the same marginals, domination
+as in \eqref{eq:order} is equivalent to
+$\Delta_\rho(a,t)\le\Delta_\pi(a,t)$ whenever $a\le t$.
+One direction follows by taking $g(z)=\ind_{\{z>t\}}$. For the
+converse, use the upper sets in the proof of Theorem~\ref{thm:nest}.
+A closed upper ray inside $(a,\infty)$ is a decreasing limit of
+open rays, so the argument includes atoms at jumps of $g$.
+
+Let $H=(\pi+\rho^\top)/2$, where the transpose reverses the two
+coordinates. Both marginals of $H$ are the average of the control
+and DTAL laws. Direct subtraction gives
+\[
+ S_H(a,t)-S_H(t,a)
+    =\tfrac12\{\Delta_\pi(a,t)-\Delta_\rho(a,t)\}.
+\]
+Thus the \emph{comparison} is the upper orthant arrangement
+condition of Cai and Wei \cite[Definitions 2.1 and 4.1]{cai}
+or, equivalently, the joint weak hazard rate order of Belzunce
+et al.~\cite[Definition 2.1 and equation 2.1]{bel} on this auxiliary
+law. If $S_H(a,a)=0$ both sides vanish. The particular step here
+is constructing $\rho$ from any given $\pi$ while preserving its
+two original marginals. The auxiliary law does not describe a
+treatment assignment.
+
+\topic{A limit and a further finite exchange}
+Take controls $(1,3)$, DTAL $(0,4)$ and end 4. The direct pairing
+gives total 1 at starts 0 and 1. Reversing it gives 3 and 0.
+Thus these ordered pairings exchange optimality when the start moves.
+
+For a finite list one may additionally rule out a nonpositive
+interval containing a positive interval. If $v\le x<y\le u$,
+replace $(x,y),(u,v)$ by $(x,v),(u,y)$. Below $v$ the total
+is unchanged. On $[v,x)$ a nonnegative contribution becomes
+nonpositive. On $[x,y)$ the new term is nonpositive, and at
+or above $y$ both vanish. Restore the order of the nonpositive
+pairs and repeat. Each such exchange removes one positive pair.

@@ -1,0 +1,88 @@
+\page{A fixed number of days after a movable start}\label{sec:width}
+If one date moves, should both ends move together? This retrospective
+extension fixes duration $w$, so a pair starting at $\ell+s$ is
+followed through $\ell+s+w$. We use $\ell=720$, $0\le s\le24$
+and $w=170$ days. Each resulting window was already in the common
+rectangle. Allowing different windows for different pairs changes
+the result.
+
+\begin{table}[ht]\tab
+\caption{\textbf{Fixed duration of 170 days.} Sums over 60 slots at
+a joint minimum or its limit, and the separately minimized
+share. The male ratio uses a different denominator.}\label{tab:width}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Sex & Allowed starts by pair & $60M$ & $60D$ & Lower share\\
+\midrule
+Female & 720 or 744 only & 631 & 1,638 & 38.52\%\\
+ & Integer days 720--744 & 618 & 1,625 & 38.03\%\\
+ & Real ages 720--744 & 617 & 1,624 & 37.99\%\\
+Male & All three versions & $-169$ & 1,304 & $-14.81\%$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\topic{A reversal requiring only two possible dates}
+In males the sign can now reverse. Even permitting only the
+two endpoint starts, one plan gives a joint loss of $169/60$
+days while the overall gain remains $1{,}304/60$ days. An alternative
+plan gives the same joint loss but a gain of $1{,}141/60$ days.
+It attains the lowest ratio (Appendix~\ref{sec:negative}). In females
+a positive contribution is still required but a majority need
+not hold. For every plan $60D$ is at least 1,548 in females and
+874 in males, by scoring every DTAL age at the latest start and
+every control at the earliest. This conservative denominator
+check uses monotonicity of each fixed-duration score in the start.
+
+\topic{Why the real and integer answers can differ}
+Joint entry requires survival strictly beyond the chosen date.
+A pair can sometimes approach the smallest cost just before a
+DTAL event but lose joint status at the event. With the observed
+female ages, 617 is an infimum and 618 is an attained minimum
+on whole days. With integer data, any attained optimum for real
+shifts can be attained on the integer grid. On each left-closed,
+right-open unit interval every edge cost is affine. Thus the gap
+of one day proves nonattainment. In one limiting plan the pair
+$(901,722)$ approaches a loss of 170 days as the start approaches
+722 from below. At 722 its joint term is zero.
+Theorem~\ref{thm:duration} treats the moving end explicitly.
+
+\input{late}
+\page{How many starts must differ?}\label{sec:budget}
+The preceding stress test allows every pair its own date. Fix
+a reference age $a_0$ and now limit the mass departing from it.
+Set $z=60P(A\ne a_0)$ for the 170-day window. Any departure,
+earlier or later, counts regardless of size. A fractional plan
+may mix assignments and split slots. We ask when the guarantee
+can first fail. For females test $C=2M-D$ and for males
+test $C=M$ because a male majority already fails at baseline.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{figures/anchors.pdf}
+\caption{\textbf{Smallest fraction of departures permitting failure.}
+Each point fixes one integer reference. Departing pairs can start
+anywhere in 720--744. The two panels concern different assertions.
+Segments join evaluated points.}\label{fig:anchors}
+\end{figure}
+
+\topic{At the reference age of 730}
+At least $173/840=20.60\%$ of female mass must depart for the
+majority to fail. For male positivity the threshold is
+$17/60=28.33\%$. When whole slots are required, exactly 13 and
+17 suffice. With 13 female departures one permutation gives joint
+and total sums of 984 and 1,977 days. With 17 male departures the
+corresponding sums are 0 and 1,417 days. Proposition~\ref{prop:primary}
+gives explicit plans using only 720, 730 and 744, with no event
+at its assigned start.
+
+\topic{Why the starting point matters}
+At 720 only two whole departures can defeat the female majority.
+The true reference is unknown. Figure~\ref{fig:anchors} therefore
+presents every integer choice. These percentages describe a
+mathematical allocation, without estimating how many animals had
+a different schedule. The question is a form of breakdown analysis
+\cite{frontier}.
+
+
+Appendix~\ref{sec:length-math} derives the ordered solution and
+certifies the critical fractions.

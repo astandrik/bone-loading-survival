@@ -1,0 +1,101 @@
+\page{The price of using the same pairing}\label{sec:premium}
+The counterexample in Table~\ref{tab:dates} allows the landmark to
+depend on the pair. Consider instead a common window drawn uniformly
+from the 625 integer choices. One pairing must now serve all windows.
+
+\begin{table}[ht]\tab
+\caption{\textbf{Cost of a common pairing.} The first two numerical
+columns sum contributions over 60 slots and 625 windows. The last
+column divides the difference by $60\cdot625$.}\label{tab:shared}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Sex & $\sum_j\min_\pi 60M_j$ & $\min_\pi\sum_j60M_j$ & Extra days\\
+\midrule
+Female & 880,100 & 891,350 & 0.3000\\
+Male & 218,325 & 227,725 & 0.2507\\
+\bottomrule
+\end{tabular*}
+\end{table}
+The difference is small but strictly positive. For example, in
+females an early DTAL age already exists at 727 and control age
+743 is still ahead. That control becomes an early event at 744.
+Proposition~\ref{prop:compatible} applies. The control ages assigned
+to the earliest DTAL ages in one optimal common plan are
+$(743,757,768)$ for females and $(754,754,759,766,766,802)$
+for males. The table concerns a mean of signed contributions.
+It does not average percentages.
+
+
+\topic{Where the matching fails}
+Using the first active row in Appendix~\ref{sec:hall}, neither
+female DTAL age 693 nor 722 has a single eligible control across
+the grid. In males, four early DTAL records would require four
+controls from a set of three. These are obstructions to exact
+agreement. The number of slots violating a given set of equality
+conditions depends on how ties in those conditions are resolved.
+The cost in Table~\ref{tab:shared} does not.
+
+With the stated rule, minimizing the number of slots with any
+penalty gives two and one. Minimizing the total penalty uses
+three such slots in both sexes. This was checked by minimizing
+$61S_{ij}\pm\ind_{\{S_{ij}>0\}}$ in two separate assignments
+with the unnormalized integer sums $S_{ij}$ of the full grid.
+
+This compatibility result is distinct from the critical fractions
+in Figure~\ref{fig:anchors}. Here the window is sampled independently
+and applies to every pair. We ask whether optimizing once costs
+more than choosing a different pairing at each window. In
+Section~\ref{sec:budget}, different pairs may instead use different
+starts, and the pairing and those starts are jointly optimized.
+
+\subpage{How much error would reverse the result?}\label{sec:errors}
+The two perturbations in Table~\ref{tab:error} measure different
+vulnerabilities \cite[Appendix E.2]{sirt}. Neither describes the frequency or magnitude
+of actual measurement errors.
+
+\begin{table}[ht]\tab
+\caption{\textbf{First failure with end 900.} Radius allows any
+integer event age within $\pm\delta$ days independently for each
+record. Edits allow any new integer age in the same arm for at most
+$k$ records. A zero indicates failure before any change.}\label{tab:error}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Radius $\delta$} & \multicolumn{2}{c}{Edits $k$}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Sex & Start & $M>0$ & $2M>D$ & $M>0$ & $2M>D$\\
+\midrule
+Female & 730 &24&10&8&2\\
+ & By pair &22&2&7&1\\
+Male & 730 &5&0&2&0\\
+ & By pair &3&0&2&0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\topic{All ages can move a little}
+Theorem~\ref{thm:network} minimizes each margin over the entire
+box of possible ages. For females at 730, the worst summed
+$2M-D$ falls from $+1$ at radius 9 to $-48$ at radius 10.
+With starts in 720--744 by pair, the analogous sequence is
+$+101,+48,-5$ at radii 0, 1, 2. For radius 2 an admissible plan
+has $60M=1{,}038$ and $60D=2{,}081$.
+Forbidding entry ties gives a minimum margin of $-3$.
+Allowing only 0 to 2 days later gives $+33$ and allowing only
+0 to 2 days earlier gives $+63$. A three-day later allowance
+gives $-1$. The study's 48-hour prognosis at euthanasia establishes
+none of these error models.
+
+\topic{A few ages can move freely}
+Keep the attaining price in Appendix~\ref{sec:statistics}.
+Subtracting the $k$ largest possible losses of individual scores
+then bounds every plan. Each threshold in Table~\ref{tab:error} has a strictly
+positive certificate one edit earlier when applicable, and a
+witness at failure. For example, with pair-specific starts, changing
+one female control from 757 to 744 gives $60(2M-D)=-176$.
+The denominator stays positive at the tested thresholds.
+
+\topic{Removing one record instead}
+Across 240 deletions the common-window lower share ranges from
+59.73\% to 67.56\% in females and 15.52\% to 24.62\% in males.
+Excluding the male at 561 gives 5.76 joint days against a gain of
+25.19 days. Each arm was renormalized separately.

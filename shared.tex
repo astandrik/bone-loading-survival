@@ -1,0 +1,95 @@
+\page{A single pairing for many windows}\label{sec:shared}
+For windows $(a_j,b_j)$ with weights $w_j>0$ summing to one, put
+$A=\max a_j$, $C=\min b_j$, $B=\max b_j$ and assume $A<C$.
+We now use the original sorted ages $X_i,Y_i$.
+Let $m=\#\{X_i\le A\}$ and $d=\#\{Y_i\le A\}$. Suppose at least
+$m$ DTAL ages reach $B$. This implies $m+d\le n$.
+Write $D_j$ and $M_j$ for \eqref{eq:decomp} in window $j$.
+
+\begin{theorem}[A common plan]\label{thm:ordered}
+Define the costs
+\[
+ F(x,y)=\sum_j w_j\left[
+  \ind_{\{y\le a_j\}}\{\min(x,b_j)-a_j\}
+  +\ind_{\{x\le a_j\}}(b_j-x)\right].
+\]
+Then the minimum summed over $n$ original slots is
+\begin{align}
+ n\min_\pi\sum_j w_j M_j(\pi)
+   ={}&\sum_j w_j\{nD_j-(b_j-a_j)\#(X_i\le a_j)\}\nonumber\\
+   &+\min_{1\le i_1<\cdots<i_d\le m+d}
+                     \sum_{k=1}^{d} F(X_{i_k},Y_k).\label{eq:shared}
+\end{align}
+The empty selection has cost zero.
+\end{theorem}
+
+\begin{proof}
+For one pair in one window the residual above the displayed
+baseline $d_{a,b}-(b-a)\ind_{\{x\le a\}}$ is
+\[
+ R(x,y)=\ind_{\{x\le a\}}\pos{b-\max(a,y)}
+      +\ind_{\{y\le a\}}\pos{\min(x,b)-a}.
+\]
+It is nonnegative. Assign the first $d$ DTAL records injectively to
+controls. Any remaining controls at or below $A$ can be sent to
+unused DTAL records at or above $B$. All other pairs then have zero
+residual. Thus we need only minimize the weighted residual of the
+first $d$ records. It suffices to consider permutations by linearity
+and the assignment theorem \cite{birkhoff}.
+
+If $x\ge y$, the weighted residual equals $F(x,y)$ by cases. For
+$x<y\le A$ the proposed $F$ overcharges by $y-x$ on windows with
+$x\le a_j<y$ and agrees elsewhere.
+
+\clearpage
+\topic{Ordering and compatibility}\label{sec:compatibility}
+Whenever an early DTAL age $y$ is assigned to $x<y$, there is an
+unused control $x'>A$ among the candidates for the injection.
+Using it cannot increase the residual. If $y\le a_j$, the old
+residual was $b_j-a_j$ and the new one is at most this value.
+If $y>a_j$, the new one is zero. Repeating the exchange gives a
+minimizer where every selected $x$ is at least its partner $y$.
+The minimum for $F$ therefore equals the minimum residual.
+
+Above $A$ the cost is nondecreasing in $x$, so the first $m+d$
+controls suffice. For $x'\ge x$, the difference
+$F(x',y)-F(x,y)$ is nonincreasing in $y$. Its only $y$-dependent
+terms are nonnegative increments multiplied by $\ind_{\{y\le a_j\}}$.
+Exchanging any inversion assigns the selected controls in
+nondecreasing order to the ordered $Y_k$ without increasing total
+cost. This proves \eqref{eq:shared}.
+\end{proof}
+
+\topic{Computation}
+Let $V(i,k)$ be the minimum for the first $k$ early DTAL ages among
+$i$ controls. The update takes the lesser of $V(i-1,k)$ and
+$V(i-1,k-1)+F(X_i,Y_k)$, with $V(i,0)=0$ and infeasible states
+infinite. There are $O((m+d)(d+1))$ states after tabulating $F$.
+This uses the usual Monge exchange \cite{monge}.
+
+\begin{proposition}[Attaining all minima]\label{prop:compatible}
+If in addition at least $d$ controls lie strictly between $A$ and
+$C$, then one pairing minimizes every $M_j$ if and only if
+\[
+ \#\{Y_i\le a_j\}>0 \quad\Longrightarrow\quad
+                     \#\{a_j<X_i\le A\}=0\qquad\text{for all }j .
+\]
+\end{proposition}
+\begin{proof}
+At start $A$ each early DTAL record must receive a control strictly
+above $A$ and below $C$, since the $d$ lowest eligible control
+scores cost strictly less than the cap. Ties at the last selected
+score do not change this conclusion. At an earlier start with an
+early DTAL and an intervening control, using only controls above
+$A$ cannot attain the least residual. Conversely assign all controls
+through $A$ to DTAL ages at least $B$, and the first $d$ DTAL ages
+in order to the $d$ earliest controls above $A$. Under the displayed
+condition each required positive tail is then minimal.
+\end{proof}
+
+The interior assumption matters. With $X=(1,5)$, $Y=(0,5)$
+and windows $(0,3),(1,3)$, the same ordered pairing minimizes
+both but there is an intervening control. The reserve also matters
+in \eqref{eq:shared}. For $X=Y=(0,1)$ and window $(0,2)$ the
+true minimum is zero, while the formula without its hypothesis
+would give a sum of $-1$.
